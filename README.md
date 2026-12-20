@@ -7,7 +7,8 @@ public models, picks one for each task, and uses both exactly as published: **no
 **Result:** 4th of 142 teams. 22nd on the public simulation board, and the highest success rate of the 14 finalists on
 the real robot: **132 of 180 episodes, 73 %**. The lead over the next four teams is within the noise of the test.
 
-**[Read the write-up](WRITEUP.md)**: how it works, what helped, and what did not.
+**[Read the write-up](WRITEUP.md)**: how it works, what helped, and what did not. More detail is in the
+[documentation](docs/README.md).
 
 ![Simulation score and real-robot success of the 14 finalists](docs/sim_vs_robot.svg)
 
@@ -35,7 +36,7 @@ HF_TOKEN=hf_your_token ./run.sh
 ```
 
 That is all. The first run builds the image (about 60 GB of downloads, 35 minutes on our machine), then starts the
-server and waits for it. Loading and warming up takes about 12 minutes on an NVIDIA L4. When it prints `Ready`, the
+server and waits for it. Loading and warming up takes 6 to 12 minutes on an NVIDIA L4. When it prints `Ready`, the
 policy answers on `http://localhost:8000`. Later runs need only `./run.sh`.
 
 Stop it with `./run.sh stop`.
@@ -47,7 +48,14 @@ ones in the submitted image:
 ./verify.sh
 ```
 
-**4. Try it in simulation (optional).** With [Positronic](https://github.com/Positronic-Robotics/positronic) installed
+**4. Ask it something (optional).** This sends a few requests and checks that the right model answers each one. It takes
+half a minute:
+
+```bash
+docker exec -i roboperst /positronic/.venv/bin/python - < tools/ask_server.py
+```
+
+**5. Try it in simulation (optional).** With [Positronic](https://github.com/Positronic-Robotics/positronic) installed
 from GitHub, this runs 20 public practice episodes against your server:
 
 ```bash
@@ -95,20 +103,14 @@ layer, and this Dockerfile builds the same contents in one go. We compared the p
 | FLUX environment, text encoder and video VAE | Copied from the same public image, `positro/flux3-action@sha256:80bf1945…` |
 | Environment variables and start command | Identical |
 
-**What we tested, on 20 December 2026.** We ran this Dockerfile from start to end on an amd64 Linux machine, and started
-the result on one NVIDIA L4:
+**What we tested, on 20 December 2026.** We built the image from this Dockerfile and started it on one NVIDIA L4. It built in
+35 minutes, every checksum matched, and all 496 unit tests passed (3 skipped). Both models answered every test request, and
+their answers match the ones that we had recorded in November. The numbers are in
+[Reproducing the image](docs/reproducing.md#what-we-measured).
 
-| Check | Result |
-|---|---|
-| Build | 35 minutes, every checksum matched |
-| Unit tests inside the image | 496 run, 3 skipped, no failure |
-| Start | Ready after 12 minutes, with 22 GB of GPU memory in use |
-| Requests as MolmoSpaces, as RoboLab and as the real robot | 6 of 6 answered, each by the right model: MolmoBot in 0.4 s, FLUX in 0.5 s (3 s for a new instruction) |
-| MolmoBot against our GPU outputs from November, same inputs and seeds | 0.0006 rad apart on average. Another random seed changes it by 0.03 |
-| FLUX against our GPU outputs from November, same inputs and seeds | 0.017 rad apart. Changing the image by 1 of 255 levels changes it by 0.07 |
-
-That machine does not allow containers, so each step ran through [PRoot](https://proot-me.github.io) and not through Docker
-itself: `build.sh` and `run.sh` have not yet run as a whole. If something fails for you, please open an issue.
+Our machine does not allow containers, so we ran the Dockerfile's steps with
+[a small tool](docs/reproducing.md#without-docker) and not with Docker itself. `build.sh` and `run.sh` have not yet run as a
+whole. If something fails for you, please open an issue.
 
 ## Files
 
@@ -123,9 +125,11 @@ itself: `build.sh` and `run.sh` have not yet run as a whole. If something fails 
 | `src/roboperst/molmobot/gpulock.py` | One GPU call at a time, MolmoBot first |
 | `src/roboperst/molmobot/camside.py` | Finds the left shoulder camera for MolmoBot |
 | `patches/` | [Four small changes](patches/README.md) to FLUX's serving code |
+| `docs/` | [How a request is served, the real robot, experiments, submissions, reproducing](docs/README.md) |
 | `checksums/` | What the build and `verify.sh` compare with |
+| `tools/` | A quick check of a running server, a build without Docker, and the conversion of the MolmoBot weights |
 | `tests/` | 496 unit tests, no GPU needed |
-| `results/` | The finale in numbers: all finalists, and our episodes by task |
+| `results/` | The numbers: the finale, our episodes by task, all our submissions |
 
 The code is byte for byte what ran in the competition, so its comments keep our working notes: names such as `fork-1`
 or `coordinator` are our internal work streams, and paths under `docs/` or `runs/` that they mention are not in this

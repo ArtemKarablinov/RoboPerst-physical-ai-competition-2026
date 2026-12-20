@@ -1,0 +1,5 @@
+date_2026,submission,change,molmospaces_standard_50,molmospaces_lab_55,robolab_standard_50,robolab_lab_55,total
+11-25,34be66586973f6c0,A stage-1 image; the platform had an internal error,error,,,,
+11-26,4cf929fc7663b4b6,"A stage-1 image: MolmoBot and MolmoAct2, no FLUX",0.52,0.1818,0.235,0.2182,0.2845
+11-27,7cda0c4346aa7708,MolmoBot and FLUX: RoboLab to FLUX,0.58,0.2182,0.6308,0.4,0.4502
+11-28,7f09ee7c3b0367ab,The lab task families of MolmoSpaces also to FLUX (final entry),0.62,0.3273,0.5774,0.4364,0.4851

@@ -17,7 +17,7 @@ if docker container inspect "$name" >/dev/null 2>&1; then
 fi
 
 docker run -d --name "$name" --gpus "device=$gpu" -p "127.0.0.1:$port:8000" "$image" >/dev/null
-echo "Loading and warming up two models. This takes about 12 minutes on an NVIDIA L4."
+echo "Loading and warming up two models. This takes 6 to 12 minutes on an NVIDIA L4."
 start=$SECONDS
 while true; do
   if [ "$(docker inspect -f '{{.State.Running}}' "$name")" != true ]; then

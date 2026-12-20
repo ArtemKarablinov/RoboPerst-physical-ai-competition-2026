@@ -135,16 +135,20 @@ Stage 1 was MolmoSpaces only, with 320 episodes per submission:
 | Router: open and close go to the other model | 144 |
 | Play 16 actions per call, not 8; "next to" goes to the other model | 162 |
 | Compile the action head (907 → 511 ms per call) | 176 |
-| Fewer sampling steps, and play MolmoBot's motion 1.75× faster | 198 |
+| Fewer sampling steps, and play MolmoBot's motion 1.75× faster | 198, and 193 on average over eight runs |
 | Nudge the arm when it stalls | 205 |
 | Find the left shoulder camera, because the board swaps the two at random | 207 |
 
-The large steps are the right model and less waiting. The last rows are inside the noise: **eight runs of the 198 image
-scored from 189 to 198, with a mean of 193.**
+The large steps are the right model and less waiting. The last rows are inside the noise: **eight runs of one image scored
+from 189 to 198.** [All submissions](docs/submissions.md) are listed with their scores.
 
-In stage 2, RoboLab and lab-like scenes joined. Sending the lab task families to FLUX raised that part from 12 to 18 of 55.
+In stage 2, RoboLab and lab-like scenes joined. On RoboLab, our image without FLUX scored 0.24 on the standard tasks and 0.22
+on the lab tasks. With FLUX it scored 0.63 and 0.40. Sending the lab task families of MolmoSpaces to FLUX as well raised that
+part from 12 to 18 of 55.
 
 ## 5. What did not help
+
+The main ones. [All experiments](docs/experiments.md) are on a page of their own.
 
 | Idea | Result | What we take from it |
 |---|---|---|

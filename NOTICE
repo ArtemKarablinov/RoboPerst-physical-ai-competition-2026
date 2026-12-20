@@ -8,9 +8,11 @@ This repository contains changes to, and text from, these works:
 - FLUX Action, Copyright 2026 Black Forest Labs, Apache-2.0
   https://github.com/black-forest-labs/flux-action
   patches/flux-action.patch and patches/ctx_cache.py modify it.
+  tests/test_molmobot_encode_ahead.py quotes one of its functions.
 - Positronic, Positronic Robotics, Apache-2.0
   https://github.com/Positronic-Robotics/positronic
   patches/positronic-flux-backend.patch modifies it, and src/roboperst builds on its interfaces.
+  src/roboperst/molmobot/gpulock.py has a modified copy of one function of its server.
 - MolmoBot, Allen Institute for AI, Apache-2.0
   https://github.com/allenai/MolmoBot
   src/roboperst/molmobot/model.py follows its evaluation policy.

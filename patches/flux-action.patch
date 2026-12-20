@@ -1,0 +1,120 @@
+--- a/src/flux_action/models/transformer_inf_fp8r.py
++++ b/src/flux_action/models/transformer_inf_fp8r.py
+@@ -24,6 +24,7 @@
+ from __future__ import annotations
+ 
+ import math
++import os
+ from collections.abc import Mapping
+ from dataclasses import dataclass
+ from typing import Any
+@@ -746,7 +747,7 @@
+             value is not None
+             for value in (self._compiled_text, self._compiled_observation, self._compiled_step)
+         ), "static path already compiled"
+-        options = dict(dynamic=False, fullgraph=True, mode="reduce-overhead")
++        options = dict(dynamic=False, fullgraph=True, mode=os.environ.get("FLUX3_STATIC_MODE", "reduce-overhead"))
+         self._compiled_text = torch.compile(self._prepare_text_math, **options)
+         self._compiled_observation = torch.compile(self._prepare_observation_math, **options)
+         self._compiled_step = torch.compile(self._prepare_step_math, **options)
+@@ -754,7 +755,7 @@
+     def compile_hot(self) -> None:
+         assert self._compiled_hot is None, "hot path already compiled"
+         self._compiled_hot = torch.compile(
+-            self._forward_math, dynamic=False, fullgraph=True, mode="reduce-overhead"
++            self._forward_math, dynamic=False, fullgraph=True, mode=os.environ.get("FLUX3_HOT_MODE", "reduce-overhead")
+         )
+ 
+     def _embed_time(self, timestep: Tensor) -> Tensor:
+--- a/src/flux_action/policy.py
++++ b/src/flux_action/policy.py
+@@ -20,6 +20,7 @@
+ from __future__ import annotations
+ 
+ import json
++import os
+ from collections import deque
+ from collections.abc import Iterator
+ from dataclasses import dataclass, replace
+@@ -30,6 +31,10 @@
+ import torch.nn.functional as F  # noqa: N812
+ from torch import Tensor, nn
+ 
++# roboperst patch: FLUX3_TE_CPU=1 keeps an offloaded text encoder on the CPU for good. Captions are encoded on the
++# CPU (once each, cached) and only the contexts go to the GPU, so encoding never adds the encoder's 8.9 GB to VRAM.
++_TE_CPU = os.environ.get("FLUX3_TE_CPU") == "1"
++
+ from .checkpoints.artifacts import sha256
+ from .config import REQUIRED_CONTENT_STREAMS, PolicyConfig
+ from .hub import resolve_policy_directory
+@@ -45,6 +50,7 @@
+     restrict_content_streams,
+ )
+ from .processing import history, normalization, packing
++from .ctx_cache import CaptionCachePolicy  # roboperst patch (r6), see ctx_cache.py
+ 
+ ACTION = "action"
+ ACTION_PREV = "action_prev"  # the command before a training window (joint_delta parameterization)
+@@ -52,6 +58,15 @@
+ GRAY_LEVEL = 128  # the flat tile a dropped camera turns into
+ 
+ 
++# roboperst patch (r6): with FLUX3_CTX_CACHE_BUDGET set, the caption caches evict least recently used entries instead
++# of clearing whole at 256 (see ctx_cache.py). Unset: upstream behaviour.
++def ctx_cache_touch(policy, key) -> None:
++    """The router's encode channel reported `key` as cached or ready; that counts as a use."""
++    cache_policy = getattr(policy, "_ctx_policy", None)
++    if cache_policy is not None:
++        cache_policy.touch([key])
++
++
+ def _released_inference_config(config: PolicyConfig) -> bool:
+     return (
+         config.torch_dtype == "bfloat16"
+@@ -504,23 +519,25 @@
+         """Contexts of many captions; the ones not cached are encoded together (one call per length bucket)."""
+         keys = {c: c if fixed_length is None else (c, fixed_length) for c in captions}
+         wanted = set(captions)
++        cache_policy = self._ctx_cache_policy()
++        cache_policy.touch(keys[c] for c in wanted)
+         todo = sorted(
+             c for c in wanted if (hit := self._ctx_cache.get(keys[c])) is None or hit[0].device != device
+         )
+         if todo:
+-            if len(self._ctx_cache) + len(todo) > 256:
+-                # Bounded cache: start over, and encode every caption of this batch so that the ones that were
+-                # hits a moment ago are present again.
+-                self._ctx_cache.clear()
+-                self._prepared_text_cache.clear()
++            # Bounded cache (roboperst r6: ctx_cache.py). Without a budget, upstream: past 256 start over, and
++            # encode every caption of this batch so that the ones that were hits a moment ago are present again.
++            if cache_policy.make_room(
++                self._ctx_cache, self._prepared_text_cache, [keys[c] for c in wanted], len(todo)
++            ):
+                 todo = sorted(wanted)
+             encoder = self.text_encoder
+             try:
+-                if self._offload_text_encoder:
++                if self._offload_text_encoder and not _TE_CPU:
+                     encoder.to(device)
+                 encoded = text_contexts(encoder, todo, device, fixed_length=fixed_length)
+             finally:
+-                if self._offload_text_encoder:
++                if self._offload_text_encoder and not _TE_CPU:
+                     encoder.to("cpu")
+                     if device.type == "cuda":
+                         torch.cuda.empty_cache()
+@@ -530,6 +547,13 @@
+                     packing.pack_text(ctx, VEC_DIM)["ctx_ids"],
+                 )
+         return [self._ctx_cache[keys[c]] for c in captions]
++
++    def _ctx_cache_policy(self) -> CaptionCachePolicy:
++        """roboperst r6: made on first use, from the environment."""
++        cache_policy = getattr(self, "_ctx_policy", None)
++        if cache_policy is None:
++            cache_policy = self._ctx_policy = CaptionCachePolicy.from_env()
++        return cache_policy
+ 
+     def _cast_inputs(self, kwargs: dict[str, Tensor]) -> dict[str, Tensor]:
+         """Streams, context and vector in the DiT dtype; timesteps stay fp32 (bf16 collapses t near 1); ids stay int."""

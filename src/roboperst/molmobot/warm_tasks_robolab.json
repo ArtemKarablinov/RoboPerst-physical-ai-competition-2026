@@ -1,0 +1,466 @@
+{
+ "source": "NVlabs/RoboLab robolab/tasks/_metadata/task_metadata.json, commit d5cfc4c386b99723c10700b0ee49da37fdc6ffcc (2026-05-20), file sha256 ad7553707eed0d94; instruction_variants.default of the 120 tasks, deduplicated",
+ "instruction_type": "default",
+ "episodes": [
+  {
+   "task": "Put the lizards in the bin",
+   "task_name": "AnimalsInBinTask"
+  },
+  {
+   "task": "Put the apple and yogurt in the bowl",
+   "task_name": "AppleAndYogurtInBowlTask"
+  },
+  {
+   "task": "Put the red BBQ sauce bottles in the grey bin",
+   "task_name": "BBQSauceInBinTask"
+  },
+  {
+   "task": "Put the bagels on the plate",
+   "task_name": "BagelsOnPlateTask"
+  },
+  {
+   "task": "Pick up the banana and place it in the bowl",
+   "task_name": "BananaInBowlTask"
+  },
+  {
+   "task": "Pick up the banana and put it on the plate",
+   "task_name": "BananaOnPlateTask"
+  },
+  {
+   "task": "put the banana then the cube in the bowl",
+   "task_name": "BananaThenRubiksCubeTask"
+  },
+  {
+   "task": "Put one (1) more bananas in the grey bin.",
+   "task_name": "BananasInBinOneMoreTask"
+  },
+  {
+   "task": "Make sure there are 3 (three) bananas in the grey bin.",
+   "task_name": "BananasInBinThreeTotalTask"
+  },
+  {
+   "task": "Put 2 bananas in the crate",
+   "task_name": "BananasInCrateTask"
+  },
+  {
+   "task": "Take the bananas out",
+   "task_name": "BananasOutOfBinTask"
+  },
+  {
+   "task": "Put the bigger pumpkin in the bin",
+   "task_name": "BigPumpkinInBinTask"
+  },
+  {
+   "task": "Put the black items in the grey bin",
+   "task_name": "BlackItemsInBinTask"
+  },
+  {
+   "task": "Stack the blocks into a tower",
+   "task_name": "BlockStackingOrderAgnosticTask"
+  },
+  {
+   "task": "Stack the blocks in the order from bottom to top: red, blue, green, yellow",
+   "task_name": "BlockStackingSpecifiedOrderTask"
+  },
+  {
+   "task": "Sort all colored blocks into the bin",
+   "task_name": "BlocksInBinTask"
+  },
+  {
+   "task": "put the bowl in the grey bin",
+   "task_name": "BowlInBinTask"
+  },
+  {
+   "task": "Stack the left bowl on the right bowl",
+   "task_name": "BowlStackingLeftOnRightTask"
+  },
+  {
+   "task": "Stack the right bowl on the left bowl",
+   "task_name": "BowlStackingRightOnLeftTask"
+  },
+  {
+   "task": "Pick up the butter box and place it on top of the raisin box",
+   "task_name": "ButterAboveRaisinTask"
+  },
+  {
+   "task": "Put the canned food in the grey bin",
+   "task_name": "CannedFoodInBinTask"
+  },
+  {
+   "task": "Put the spring clamp in the right bin",
+   "task_name": "ClampInRightBinTask"
+  },
+  {
+   "task": "Clean up all the smaller toys and leave the birdhouse on the table",
+   "task_name": "CleanUpToysTask"
+  },
+  {
+   "task": "Clear away the organic objects",
+   "task_name": "ClearOrganicObjectsTask"
+  },
+  {
+   "task": "Put all plastic bottles away in the bin",
+   "task_name": "ClutterPlasticTask"
+  },
+  {
+   "task": "Put all the pumpkins away in the bin",
+   "task_name": "ClutterPumpkinTask"
+  },
+  {
+   "task": "Put the coffee pot in the grey bin",
+   "task_name": "CoffeePotInBinTask"
+  },
+  {
+   "task": "Sort the sauce condiments into the grey bin",
+   "task_name": "CondimentsInBinTask"
+  },
+  {
+   "task": "Put the two measuring cups outside of the plate",
+   "task_name": "CookingClearPlateTask"
+  },
+  {
+   "task": "Move the pink tool from this utensil container to the other utensil holder",
+   "task_name": "CookingPickPastaToolTask"
+  },
+  {
+   "task": "Put all the cubes and blocks in the bin",
+   "task_name": "CubesAndBlocksInBinTask"
+  },
+  {
+   "task": "Put the dishware in the grey bin",
+   "task_name": "DishesInBinTask"
+  },
+  {
+   "task": "Put the electronic devices in the grey bin",
+   "task_name": "ElectronicsInBinTask"
+  },
+  {
+   "task": "Pack boxed foods into the bin",
+   "task_name": "FoodPacking1BoxesTask"
+  },
+  {
+   "task": "Pack canned foods into the bin",
+   "task_name": "FoodPacking1CansTask"
+  },
+  {
+   "task": "Pack yellow objects in right container and blue object in the left container",
+   "task_name": "FoodPackingByColorTask"
+  },
+  {
+   "task": "Put all the green fruit on the plate",
+   "task_name": "FruitsGreenLimesOnPlateTask"
+  },
+  {
+   "task": "Move an orange or a lime to the wood bowl",
+   "task_name": "FruitsMovingOrangeOrLimeTask"
+  },
+  {
+   "task": "Move an orange to the white bowl",
+   "task_name": "FruitsMovingTask"
+  },
+  {
+   "task": "Put three (3) fruits on the plate",
+   "task_name": "FruitsOnPlate3Task"
+  },
+  {
+   "task": "Put all the fruits on the plate",
+   "task_name": "FruitsOnPlateTask"
+  },
+  {
+   "task": "Put the onion in the wood bowl",
+   "task_name": "FruitsOnionTask"
+  },
+  {
+   "task": "Put the onion on the plate",
+   "task_name": "FruitsOnionToPlateTask"
+  },
+  {
+   "task": "Put all the oranges on the plate",
+   "task_name": "FruitsOrangesOnPlateTask"
+  },
+  {
+   "task": "Grab a bagel",
+   "task_name": "GrabABagelTask"
+  },
+  {
+   "task": "Pick up a fruit",
+   "task_name": "GrabAFruitTask"
+  },
+  {
+   "task": "Put the green spoons in the pot",
+   "task_name": "GreenSpoonsInPotTask"
+  },
+  {
+   "task": "Put the red hammer and black hammer in the left bin",
+   "task_name": "HammersInLeftBinTask"
+  },
+  {
+   "task": "Put all the jugs on the shelf",
+   "task_name": "JugsOnShelfTask"
+  },
+  {
+   "task": "Take the keyboard out of the bin and put it on the table",
+   "task_name": "KeyboardOutOfBinTask"
+  },
+  {
+   "task": "Place the larger object in the grey bin.",
+   "task_name": "LargerObjectRaisinBoxInBinTask"
+  },
+  {
+   "task": "Put the whiteboard marker in the mug",
+   "task_name": "MarkerInMugTask"
+  },
+  {
+   "task": "Put the computer mouse on the keyboard",
+   "task_name": "MouseOnKeyboardTask"
+  },
+  {
+   "task": "Move the bananas to the bagel plate",
+   "task_name": "MoveBananaToBagelPlateTask"
+  },
+  {
+   "task": "Place the mustard on the raisin box. ",
+   "task_name": "MustardAboveRaisinTask"
+  },
+  {
+   "task": "Put the mustard in the left bin",
+   "task_name": "MustardInLeftBinTask"
+  },
+  {
+   "task": "Put the mustard in the right bin",
+   "task_name": "MustardInRightBinTask"
+  },
+  {
+   "task": "Put the non-hammer tools in the right bin",
+   "task_name": "NonHammerToolsInRightBinTask"
+  },
+  {
+   "task": "Put any white plastic bottle in the square pail",
+   "task_name": "OneBottleInSquarePailTask"
+  },
+  {
+   "task": "Put any white plastic bottle on the shelf",
+   "task_name": "OneBottleOnShelfTask"
+  },
+  {
+   "task": "Put the phone or the remote in the grey bin",
+   "task_name": "PhoneOrRemoteInBinTask"
+  },
+  {
+   "task": "Pick up the cordless drill.",
+   "task_name": "PickDrillTask"
+  },
+  {
+   "task": "Pick up the eye glasses",
+   "task_name": "PickGlassesTask"
+  },
+  {
+   "task": "Pick up the orange measuring cup",
+   "task_name": "PickOrangeObjectTask"
+  },
+  {
+   "task": "Pick up the large blue pitcher",
+   "task_name": "PickUpBluePitcherTask"
+  },
+  {
+   "task": "Pick up the green vegetable block",
+   "task_name": "PickUpGreenObjectTask"
+  },
+  {
+   "task": "Put the pink spaghetti spoon in the pot",
+   "task_name": "PinkSpoonInPotTask"
+  },
+  {
+   "task": "Put all the small plastic bottles in the square pail",
+   "task_name": "PlasticBottlesInSquarePailTask"
+  },
+  {
+   "task": "Put the serving bowl anywhere on the shelf in front of you",
+   "task_name": "PutBowlOnShelfTopTask"
+  },
+  {
+   "task": "Put the two mugs on the shelf",
+   "task_name": "PutMugsOnShelfTask"
+  },
+  {
+   "task": "Put two (2) mugs on the wire shelf",
+   "task_name": "PutTwoMugsOnShelfTask"
+  },
+  {
+   "task": "Put the recyclable cartons in the grey bin",
+   "task_name": "RecycleCartonTask"
+  },
+  {
+   "task": "Put the cartons that can be recycled on the box",
+   "task_name": "RecycleCartonsOnBoxTask"
+  },
+  {
+   "task": "Put the cartons that can be recycled in the vertical crate",
+   "task_name": "RecycleCartonsVerticalCrateTask"
+  },
+  {
+   "task": "Put the red dishware in the grey bin",
+   "task_name": "RedDishesInBinTask"
+  },
+  {
+   "task": "Put all the red things in the grey bin",
+   "task_name": "RedItemsInBinTask"
+  },
+  {
+   "task": "Reorient all the mugs upright so that the opening is facing upwards.",
+   "task_name": "ReorientAllMugsTask"
+  },
+  {
+   "task": "Stand the jug upright",
+   "task_name": "ReorientJugTask"
+  },
+  {
+   "task": "Put the red mug upright so that the opening is facing upwards.",
+   "task_name": "ReorientRedMugTask"
+  },
+  {
+   "task": "Make sure all the white mugs are upright so that the opening is facing upwards.",
+   "task_name": "ReorientWhiteMugsTask"
+  },
+  {
+   "task": "Put the cube and the banana in the bowl",
+   "task_name": "RubiksCubeAndBananaTask"
+  },
+  {
+   "task": "Put the rubiks cube behind the bowl",
+   "task_name": "RubiksCubeBehindBowlTask"
+  },
+  {
+   "task": "Put the rubiks cube in front of the bowl",
+   "task_name": "RubiksCubeInFrontOfBowlTask"
+  },
+  {
+   "task": "Put the rubiks cube to the left of the bowl",
+   "task_name": "RubiksCubeLeftOfBowlTask"
+  },
+  {
+   "task": "Put the cube or the banana in the bowl",
+   "task_name": "RubiksCubeOrBananaTask"
+  },
+  {
+   "task": "Put the rubiks cube to the right of the bowl",
+   "task_name": "RubiksCubeRightOfBowlTask"
+  },
+  {
+   "task": "Put the cube in the bowl",
+   "task_name": "RubiksCubeTask"
+  },
+  {
+   "task": "Put the cube then the banana in the bowl",
+   "task_name": "RubiksCubeThenBananaTask"
+  },
+  {
+   "task": "Sort all rubiks cubes into the bin",
+   "task_name": "RubiksCubesInBinTask"
+  },
+  {
+   "task": "Put the red bbq sauce bottle in the crate",
+   "task_name": "SauceBottlesCrateTask"
+  },
+  {
+   "task": "Put the small pumpkin in the bin",
+   "task_name": "SmallPumpkinInBinTask"
+  },
+  {
+   "task": "Place the smaller object in the grey bin.",
+   "task_name": "SmallerObjectButterInBinTask"
+  },
+  {
+   "task": "Put the smartphone in the grey bin",
+   "task_name": "SmartphoneInBinTask"
+  },
+  {
+   "task": "Put the metal spoon that's in the wooden bowl in the mug",
+   "task_name": "SpoonInMugTask"
+  },
+  {
+   "task": "Put all of the serving spoons with no holes in the pot",
+   "task_name": "SpoonsInPotTask"
+  },
+  {
+   "task": "Stack the rubiks cubes in a tower",
+   "task_name": "Stack3RubiksCubeTask"
+  },
+  {
+   "task": "Stack the white mugs on top of each other.",
+   "task_name": "StackWhiteMugsTask"
+  },
+  {
+   "task": "Stack the yellow block on the red block",
+   "task_name": "StackYellowOnRedTask"
+  },
+  {
+   "task": "Take the white colored measuring spoon out of the red bowl and put it on the table.",
+   "task_name": "TakeMeasuringSpoonOutTask"
+  },
+  {
+   "task": "Take the mugs off the shelf",
+   "task_name": "TakeMugsOffOfShelfTask"
+  },
+  {
+   "task": "Take the spatula off the shelf and put it on the table",
+   "task_name": "TakeSpatulaOffShelfTask"
+  },
+  {
+   "task": "Throw away the apple",
+   "task_name": "ThrowAwayAppleTask"
+  },
+  {
+   "task": "Put away the snacks in the bin",
+   "task_name": "ThrowAwaySnacksTask"
+  },
+  {
+   "task": "Put hammers in the right bin and do not touch anything else",
+   "task_name": "ToolOrganizationBothTask"
+  },
+  {
+   "task": "Take out all the hammers and put them on the table",
+   "task_name": "ToolsPickingAllHammersTask"
+  },
+  {
+   "task": "Select the cordless drill and put it on the table",
+   "task_name": "ToolsPickingDrillTask"
+  },
+  {
+   "task": "Select the blue hammer and put it on the table",
+   "task_name": "ToolsPickingHammerTask"
+  },
+  {
+   "task": "Put the lizard away in the bin",
+   "task_name": "ToyInBinTask"
+  },
+  {
+   "task": "Unstack the rubiks cube tower",
+   "task_name": "UnstackRubiksCubeTask"
+  },
+  {
+   "task": "Put the fork and spoon in the ceramicmug",
+   "task_name": "UtensilsInMugTask"
+  },
+  {
+   "task": "Put the white mug in the center of the table.",
+   "task_name": "WhiteMugInCenterOfTableTask"
+  },
+  {
+   "task": "Clean up the white mugs",
+   "task_name": "WhiteMugsInBinTask"
+  },
+  {
+   "task": "Put the wooden spatula in the bowl",
+   "task_name": "WoodSpatulaToBowlTask"
+  },
+  {
+   "task": "Put all white objects and yellow objects in the grey bin",
+   "task_name": "YellowAndWhiteObjectsInBinTask"
+  },
+  {
+   "task": "Put the small red yogurt in the red bowl",
+   "task_name": "YogurtInBowlTask"
+  }
+ ]
+}

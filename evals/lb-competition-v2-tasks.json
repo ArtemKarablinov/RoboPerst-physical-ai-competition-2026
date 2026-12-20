@@ -1,0 +1,1606 @@
+{
+ "name": "molmo.competition_v2 task list",
+ "source": "the instructions of the 320 public stage-1 board episodes; used by the routing tests only",
+ "episodes": [
+  {
+   "lb_index": 0,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 1,
+   "stratum": "place_on@46",
+   "task": "pick up the spatula and place it on the bowl."
+  },
+  {
+   "lb_index": 2,
+   "stratum": "pick@21",
+   "task": "pick up the black moka."
+  },
+  {
+   "lb_index": 3,
+   "stratum": "place_on@41",
+   "task": "pick up the white mug and place it on the bowl."
+  },
+  {
+   "lb_index": 4,
+   "stratum": "in_or_on",
+   "task": "Pick up the red teardrop keychain holder with button and place it in or on the tan ceramic bowl"
+  },
+  {
+   "lb_index": 5,
+   "stratum": "next_to",
+   "task": "Pick up the garden hose nozzle and place it next to the bulbous shiny gold vase"
+  },
+  {
+   "lb_index": 6,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 7,
+   "stratum": "open",
+   "task": "open the drawer."
+  },
+  {
+   "lb_index": 8,
+   "stratum": "open",
+   "task": "open the dishwasher."
+  },
+  {
+   "lb_index": 9,
+   "stratum": "close",
+   "task": "close the cabinet."
+  },
+  {
+   "lb_index": 10,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 11,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 12,
+   "stratum": "pick@21",
+   "task": "pick up the brown pinecone keychain."
+  },
+  {
+   "lb_index": 13,
+   "stratum": "place_on@41",
+   "task": "pick up the bowl and place it on the dish."
+  },
+  {
+   "lb_index": 14,
+   "stratum": "in_or_on",
+   "task": "Pick up the yellow flower with leaf and place it in or on the light yellow bowl"
+  },
+  {
+   "lb_index": 15,
+   "stratum": "next_to",
+   "task": "Pick up the blue patterned cat and place it next to the gold pump bottle"
+  },
+  {
+   "lb_index": 16,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 17,
+   "stratum": "open",
+   "task": "open the drawer."
+  },
+  {
+   "lb_index": 18,
+   "stratum": "open",
+   "task": "open the refrigerator."
+  },
+  {
+   "lb_index": 19,
+   "stratum": "close",
+   "task": "close the table."
+  },
+  {
+   "lb_index": 20,
+   "stratum": "pick@31",
+   "task": "pick up the bowl."
+  },
+  {
+   "lb_index": 21,
+   "stratum": "place_on@46",
+   "task": "pick up the fork and place it on the bowl."
+  },
+  {
+   "lb_index": 22,
+   "stratum": "pick@21",
+   "task": "pick up the cream candle."
+  },
+  {
+   "lb_index": 23,
+   "stratum": "place_on@41",
+   "task": "pick up the card and place it on the bowl."
+  },
+  {
+   "lb_index": 24,
+   "stratum": "in_or_on",
+   "task": "Pick up the red wall-mounted fire connection with caps and place it in or on the blue decorative bowl"
+  },
+  {
+   "lb_index": 25,
+   "stratum": "next_to",
+   "task": "Pick up the hexagonal dark stone platform and place it next to the stylized orange butterfly with brown body"
+  },
+  {
+   "lb_index": 26,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 27,
+   "stratum": "open",
+   "task": "open the oven."
+  },
+  {
+   "lb_index": 28,
+   "stratum": "open",
+   "task": "open the wooden table."
+  },
+  {
+   "lb_index": 29,
+   "stratum": "close",
+   "task": "close the brown wooden desk."
+  },
+  {
+   "lb_index": 30,
+   "stratum": "pick@31",
+   "task": "pick up the apple."
+  },
+  {
+   "lb_index": 31,
+   "stratum": "place_on@46",
+   "task": "pick up the knife and place it on the bowl."
+  },
+  {
+   "lb_index": 32,
+   "stratum": "pick@21",
+   "task": "pick up the comb."
+  },
+  {
+   "lb_index": 33,
+   "stratum": "place_on@41",
+   "task": "pick up the gold watch and place it on the bowl."
+  },
+  {
+   "lb_index": 34,
+   "stratum": "in_or_on",
+   "task": "Pick up the vintage bird-shaped metal nutcracker and place it in or on the blue bowl"
+  },
+  {
+   "lb_index": 35,
+   "stratum": "next_to",
+   "task": "Pick up the wooden humanoid puzzle piece and place it next to the shiny gold vase"
+  },
+  {
+   "lb_index": 36,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 37,
+   "stratum": "open",
+   "task": "open the desk."
+  },
+  {
+   "lb_index": 38,
+   "stratum": "open",
+   "task": "open the wooden table."
+  },
+  {
+   "lb_index": 39,
+   "stratum": "close",
+   "task": "close the oven."
+  },
+  {
+   "lb_index": 40,
+   "stratum": "pick@31",
+   "task": "pick up the spatula."
+  },
+  {
+   "lb_index": 41,
+   "stratum": "place_on@46",
+   "task": "pick up the shaker and place it on the bowl."
+  },
+  {
+   "lb_index": 42,
+   "stratum": "pick@21",
+   "task": "pick up the mechanism."
+  },
+  {
+   "lb_index": 43,
+   "stratum": "place_on@41",
+   "task": "pick up the brush and place it on the bowl."
+  },
+  {
+   "lb_index": 44,
+   "stratum": "in_or_on",
+   "task": "Pick up the standard playing card with clubs and place it in or on the tan mug"
+  },
+  {
+   "lb_index": 45,
+   "stratum": "next_to",
+   "task": "Pick up the sleek black spinning top and place it next to the gold metallic phone"
+  },
+  {
+   "lb_index": 46,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 47,
+   "stratum": "open",
+   "task": "open the oven."
+  },
+  {
+   "lb_index": 48,
+   "stratum": "open",
+   "task": "open the desk."
+  },
+  {
+   "lb_index": 49,
+   "stratum": "close",
+   "task": "close the brown wooden desk."
+  },
+  {
+   "lb_index": 50,
+   "stratum": "pick@31",
+   "task": "pick up the shaker."
+  },
+  {
+   "lb_index": 51,
+   "stratum": "place_on@46",
+   "task": "pick up the shaker and place it on the bowl."
+  },
+  {
+   "lb_index": 52,
+   "stratum": "pick@21",
+   "task": "pick up the toilet."
+  },
+  {
+   "lb_index": 53,
+   "stratum": "place_on@41",
+   "task": "pick up the leather-wrapped brass telescope and place it on the box."
+  },
+  {
+   "lb_index": 54,
+   "stratum": "in_or_on",
+   "task": "Pick up the reddish metal brooch with swirl and place it in or on the white decorative bowl"
+  },
+  {
+   "lb_index": 55,
+   "stratum": "next_to",
+   "task": "Pick up the orange cylindrical medicine bottle with label and place it next to the octagonal translucent soap bottle"
+  },
+  {
+   "lb_index": 56,
+   "stratum": "close",
+   "task": "close the table."
+  },
+  {
+   "lb_index": 57,
+   "stratum": "open",
+   "task": "open the dresser."
+  },
+  {
+   "lb_index": 58,
+   "stratum": "open",
+   "task": "open the dark table."
+  },
+  {
+   "lb_index": 59,
+   "stratum": "close",
+   "task": "close the white dresser."
+  },
+  {
+   "lb_index": 60,
+   "stratum": "pick@31",
+   "task": "pick up the shaker."
+  },
+  {
+   "lb_index": 61,
+   "stratum": "place_on@46",
+   "task": "pick up the knife and place it on the bowl."
+  },
+  {
+   "lb_index": 62,
+   "stratum": "pick@21",
+   "task": "pick up the wheel."
+  },
+  {
+   "lb_index": 63,
+   "stratum": "place_on@41",
+   "task": "pick up the brown cat figurine and place it on the gray bowl."
+  },
+  {
+   "lb_index": 64,
+   "stratum": "in_or_on",
+   "task": "Pick up the gray dragon pipe with scales and place it in or on the purple bowl"
+  },
+  {
+   "lb_index": 65,
+   "stratum": "next_to",
+   "task": "Pick up the glossy orange bell pepper with stem and place it next to the irish potato"
+  },
+  {
+   "lb_index": 66,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 67,
+   "stratum": "open",
+   "task": "open the dresser."
+  },
+  {
+   "lb_index": 68,
+   "stratum": "open",
+   "task": "open the wooden table."
+  },
+  {
+   "lb_index": 69,
+   "stratum": "close",
+   "task": "close the desk."
+  },
+  {
+   "lb_index": 70,
+   "stratum": "pick@31",
+   "task": "pick up the shaker."
+  },
+  {
+   "lb_index": 71,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 72,
+   "stratum": "pick@21",
+   "task": "pick up the hammer."
+  },
+  {
+   "lb_index": 73,
+   "stratum": "place_on@41",
+   "task": "pick up the wooden pencil and place it on the bowl."
+  },
+  {
+   "lb_index": 74,
+   "stratum": "in_or_on",
+   "task": "Pick up the red white striped teacup and place it in or on the purple ceramic bowl"
+  },
+  {
+   "lb_index": 75,
+   "stratum": "next_to",
+   "task": "Pick up the gray metal rod with perforated top and place it next to the angular dark stealth aircraft with wings"
+  },
+  {
+   "lb_index": 76,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 77,
+   "stratum": "open",
+   "task": "open the drawer."
+  },
+  {
+   "lb_index": 78,
+   "stratum": "open",
+   "task": "open the large wooden dresser."
+  },
+  {
+   "lb_index": 79,
+   "stratum": "close",
+   "task": "close the white table."
+  },
+  {
+   "lb_index": 80,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 81,
+   "stratum": "place_on@46",
+   "task": "pick up the egg and place it on the bowl."
+  },
+  {
+   "lb_index": 82,
+   "stratum": "pick@21",
+   "task": "pick up the metallic multi-tool."
+  },
+  {
+   "lb_index": 83,
+   "stratum": "place_on@41",
+   "task": "pick up the metal component and place it on the metal tin."
+  },
+  {
+   "lb_index": 84,
+   "stratum": "in_or_on",
+   "task": "Pick up the curve and place it in or on the green dish"
+  },
+  {
+   "lb_index": 85,
+   "stratum": "next_to",
+   "task": "Pick up the green gemstone and place it next to the red spaceship"
+  },
+  {
+   "lb_index": 86,
+   "stratum": "close",
+   "task": "close the cabinet."
+  },
+  {
+   "lb_index": 87,
+   "stratum": "open",
+   "task": "open the drawer."
+  },
+  {
+   "lb_index": 88,
+   "stratum": "open",
+   "task": "open the dark fridge."
+  },
+  {
+   "lb_index": 89,
+   "stratum": "close",
+   "task": "close the table."
+  },
+  {
+   "lb_index": 90,
+   "stratum": "pick@31",
+   "task": "pick up the mug."
+  },
+  {
+   "lb_index": 91,
+   "stratum": "place_on@46",
+   "task": "pick up the spatula and place it on the bowl."
+  },
+  {
+   "lb_index": 92,
+   "stratum": "pick@21",
+   "task": "pick up the cup."
+  },
+  {
+   "lb_index": 93,
+   "stratum": "place_on@41",
+   "task": "pick up the pointed metal awl and place it on the white bowl."
+  },
+  {
+   "lb_index": 94,
+   "stratum": "in_or_on",
+   "task": "Pick up the blue birthday card with fox and rabbit and place it in or on the green ashtray"
+  },
+  {
+   "lb_index": 95,
+   "stratum": "next_to",
+   "task": "Pick up the green grenade with metal lever and base and place it next to the gray rectangular ethernet transceiver"
+  },
+  {
+   "lb_index": 96,
+   "stratum": "close",
+   "task": "close the dresser."
+  },
+  {
+   "lb_index": 97,
+   "stratum": "open",
+   "task": "open the cabinet."
+  },
+  {
+   "lb_index": 98,
+   "stratum": "open",
+   "task": "open the tall wooden shelf."
+  },
+  {
+   "lb_index": 99,
+   "stratum": "close",
+   "task": "close the light brown table."
+  },
+  {
+   "lb_index": 100,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 101,
+   "stratum": "place_on@46",
+   "task": "pick up the tissue and place it on the bowl."
+  },
+  {
+   "lb_index": 102,
+   "stratum": "pick@21",
+   "task": "pick up the notebook."
+  },
+  {
+   "lb_index": 103,
+   "stratum": "place_on@41",
+   "task": "pick up the purple bottle and place it on the ceramic bowl with rice."
+  },
+  {
+   "lb_index": 104,
+   "stratum": "in_or_on",
+   "task": "Pick up the polished metal shuriken with four blades and place it in or on the blue bowl"
+  },
+  {
+   "lb_index": 105,
+   "stratum": "next_to",
+   "task": "Pick up the light wooden bridge with arches and place it next to the purple and yellow pixelated knife"
+  },
+  {
+   "lb_index": 106,
+   "stratum": "close",
+   "task": "close the table."
+  },
+  {
+   "lb_index": 107,
+   "stratum": "open",
+   "task": "open the dresser."
+  },
+  {
+   "lb_index": 108,
+   "stratum": "open",
+   "task": "open the tall dark refrigerator."
+  },
+  {
+   "lb_index": 109,
+   "stratum": "close",
+   "task": "close the dresser."
+  },
+  {
+   "lb_index": 110,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 111,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 112,
+   "stratum": "pick@21",
+   "task": "pick up the pot."
+  },
+  {
+   "lb_index": 113,
+   "stratum": "place_on@41",
+   "task": "pick up the bowl and place it on the mug."
+  },
+  {
+   "lb_index": 114,
+   "stratum": "in_or_on",
+   "task": "Pick up the dark wand with red crystal and place it in or on the light blue bowl"
+  },
+  {
+   "lb_index": 115,
+   "stratum": "next_to",
+   "task": "Pick up the root vegetable and place it next to the medium round red tomato with stem"
+  },
+  {
+   "lb_index": 116,
+   "stratum": "close",
+   "task": "close the drawer."
+  },
+  {
+   "lb_index": 117,
+   "stratum": "open",
+   "task": "open the dresser."
+  },
+  {
+   "lb_index": 118,
+   "stratum": "open",
+   "task": "open the table."
+  },
+  {
+   "lb_index": 119,
+   "stratum": "close",
+   "task": "close the white wooden dresser."
+  },
+  {
+   "lb_index": 120,
+   "stratum": "pick@31",
+   "task": "pick up the box."
+  },
+  {
+   "lb_index": 121,
+   "stratum": "place_on@46",
+   "task": "pick up the fork and place it on the bowl."
+  },
+  {
+   "lb_index": 122,
+   "stratum": "pick@21",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 123,
+   "stratum": "place_on@41",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 124,
+   "stratum": "in_or_on",
+   "task": "Pick up the worn white metal paint can and place it in or on the green bowl"
+  },
+  {
+   "lb_index": 125,
+   "stratum": "next_to",
+   "task": "Pick up the dark metal frying pan and place it next to the bulbous shiny gold metallic vase"
+  },
+  {
+   "lb_index": 126,
+   "stratum": "close",
+   "task": "close the table."
+  },
+  {
+   "lb_index": 127,
+   "stratum": "open",
+   "task": "open the table."
+  },
+  {
+   "lb_index": 128,
+   "stratum": "open",
+   "task": "open the dresser."
+  },
+  {
+   "lb_index": 129,
+   "stratum": "close",
+   "task": "close the dresser."
+  },
+  {
+   "lb_index": 130,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 131,
+   "stratum": "place_on@46",
+   "task": "pick up the mug and place it on the bowl."
+  },
+  {
+   "lb_index": 132,
+   "stratum": "pick@21",
+   "task": "pick up the kettle."
+  },
+  {
+   "lb_index": 133,
+   "stratum": "place_on@41",
+   "task": "pick up the red apple and place it on the bowl."
+  },
+  {
+   "lb_index": 134,
+   "stratum": "in_or_on",
+   "task": "Pick up the low-poly brown acorn and place it in or on the black bowl"
+  },
+  {
+   "lb_index": 135,
+   "stratum": "next_to",
+   "task": "Pick up the denture and place it next to the red lighthouse with framework"
+  },
+  {
+   "lb_index": 136,
+   "stratum": "close",
+   "task": "close the table."
+  },
+  {
+   "lb_index": 137,
+   "stratum": "open",
+   "task": "open the refrigerator."
+  },
+  {
+   "lb_index": 138,
+   "stratum": "open",
+   "task": "open the refrigerator."
+  },
+  {
+   "lb_index": 139,
+   "stratum": "close",
+   "task": "close the dark dresser."
+  },
+  {
+   "lb_index": 140,
+   "stratum": "pick@31",
+   "task": "pick up the spoon."
+  },
+  {
+   "lb_index": 141,
+   "stratum": "place_on@46",
+   "task": "pick up the apple and place it on the bowl."
+  },
+  {
+   "lb_index": 142,
+   "stratum": "pick@21",
+   "task": "pick up the red apple."
+  },
+  {
+   "lb_index": 143,
+   "stratum": "place_on@41",
+   "task": "pick up the candle and place it on the gray bowl."
+  },
+  {
+   "lb_index": 144,
+   "stratum": "in_or_on",
+   "task": "Pick up the lighter and place it in or on the white decorative box"
+  },
+  {
+   "lb_index": 145,
+   "stratum": "next_to",
+   "task": "Pick up the smooth brown chicken egg and place it next to the transparent soap bottle with bronze pump"
+  },
+  {
+   "lb_index": 146,
+   "stratum": "close",
+   "task": "close the dresser."
+  },
+  {
+   "lb_index": 147,
+   "stratum": "open",
+   "task": "open the drawer."
+  },
+  {
+   "lb_index": 148,
+   "stratum": "open",
+   "task": "open the dresser."
+  },
+  {
+   "lb_index": 149,
+   "stratum": "close",
+   "task": "close the dresser."
+  },
+  {
+   "lb_index": 150,
+   "stratum": "pick@31",
+   "task": "pick up the cup."
+  },
+  {
+   "lb_index": 151,
+   "stratum": "place_on@46",
+   "task": "pick up the apple and place it on the bowl."
+  },
+  {
+   "lb_index": 152,
+   "stratum": "pick@21",
+   "task": "pick up the pan."
+  },
+  {
+   "lb_index": 153,
+   "stratum": "place_on@41",
+   "task": "pick up the spoon and place it on the rustic clay bowl."
+  },
+  {
+   "lb_index": 154,
+   "stratum": "in_or_on",
+   "task": "Pick up the black digital music player and place it in or on the light blue bowl"
+  },
+  {
+   "lb_index": 155,
+   "stratum": "next_to",
+   "task": "Pick up the medallion with crown and shields and place it next to the dark gray bowl"
+  },
+  {
+   "lb_index": 156,
+   "stratum": "pick@31",
+   "task": "pick up the remote."
+  },
+  {
+   "lb_index": 157,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 158,
+   "stratum": "pick@21",
+   "task": "pick up the red apple."
+  },
+  {
+   "lb_index": 159,
+   "stratum": "place_on@41",
+   "task": "pick up the butter knife and place it on the bowl."
+  },
+  {
+   "lb_index": 160,
+   "stratum": "pick@31",
+   "task": "pick up the spoon."
+  },
+  {
+   "lb_index": 161,
+   "stratum": "place_on@46",
+   "task": "pick up the towel and place it on the bowl."
+  },
+  {
+   "lb_index": 162,
+   "stratum": "pick@21",
+   "task": "pick up the potato."
+  },
+  {
+   "lb_index": 163,
+   "stratum": "place_on@41",
+   "task": "pick up the green tissue and place it on the blue bottle."
+  },
+  {
+   "lb_index": 164,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 165,
+   "stratum": "place_on@46",
+   "task": "pick up the cup and place it on the bowl."
+  },
+  {
+   "lb_index": 166,
+   "stratum": "pick@21",
+   "task": "pick up the plump red tomato."
+  },
+  {
+   "lb_index": 167,
+   "stratum": "place_on@41",
+   "task": "pick up the mug and place it on the shallow green bowl."
+  },
+  {
+   "lb_index": 168,
+   "stratum": "pick@31",
+   "task": "pick up the box."
+  },
+  {
+   "lb_index": 169,
+   "stratum": "place_on@46",
+   "task": "pick up the spoon and place it on the bowl."
+  },
+  {
+   "lb_index": 170,
+   "stratum": "pick@21",
+   "task": "pick up the silver kettle."
+  },
+  {
+   "lb_index": 171,
+   "stratum": "place_on@41",
+   "task": "pick up the fork and place it on the round blue bowl."
+  },
+  {
+   "lb_index": 172,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 173,
+   "stratum": "place_on@46",
+   "task": "pick up the remote and place it on the bowl."
+  },
+  {
+   "lb_index": 174,
+   "stratum": "pick@21",
+   "task": "pick up the brown egg."
+  },
+  {
+   "lb_index": 175,
+   "stratum": "place_on@41",
+   "task": "pick up the bottle and place it on the glossy white bowl."
+  },
+  {
+   "lb_index": 176,
+   "stratum": "pick@31",
+   "task": "pick up the fork."
+  },
+  {
+   "lb_index": 177,
+   "stratum": "place_on@46",
+   "task": "pick up the mug and place it on the bowl."
+  },
+  {
+   "lb_index": 178,
+   "stratum": "pick@21",
+   "task": "pick up the cup."
+  },
+  {
+   "lb_index": 179,
+   "stratum": "place_on@41",
+   "task": "pick up the knife and place it on the ashtray."
+  },
+  {
+   "lb_index": 180,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 181,
+   "stratum": "place_on@46",
+   "task": "pick up the fork and place it on the bowl."
+  },
+  {
+   "lb_index": 182,
+   "stratum": "pick@21",
+   "task": "pick up the dog statue."
+  },
+  {
+   "lb_index": 183,
+   "stratum": "place_on@41",
+   "task": "pick up the bottle and place it on the basin."
+  },
+  {
+   "lb_index": 184,
+   "stratum": "pick@31",
+   "task": "pick up the remote."
+  },
+  {
+   "lb_index": 185,
+   "stratum": "place_on@46",
+   "task": "pick up the fork and place it on the bowl."
+  },
+  {
+   "lb_index": 186,
+   "stratum": "pick@21",
+   "task": "pick up the butter knife."
+  },
+  {
+   "lb_index": 187,
+   "stratum": "place_on@41",
+   "task": "pick up the mug and place it on the bowl."
+  },
+  {
+   "lb_index": 188,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 189,
+   "stratum": "place_on@46",
+   "task": "pick up the egg and place it on the bowl."
+  },
+  {
+   "lb_index": 190,
+   "stratum": "pick@21",
+   "task": "pick up the blue pan."
+  },
+  {
+   "lb_index": 191,
+   "stratum": "place_on@41",
+   "task": "pick up the bowl and place it on the bowl."
+  },
+  {
+   "lb_index": 192,
+   "stratum": "pick@31",
+   "task": "pick up the bowl."
+  },
+  {
+   "lb_index": 193,
+   "stratum": "place_on@46",
+   "task": "pick up the towel and place it on the bowl."
+  },
+  {
+   "lb_index": 194,
+   "stratum": "pick@21",
+   "task": "pick up the metal fork."
+  },
+  {
+   "lb_index": 195,
+   "stratum": "place_on@41",
+   "task": "pick up the tissue and place it on the bowl."
+  },
+  {
+   "lb_index": 196,
+   "stratum": "pick@31",
+   "task": "pick up the spatula."
+  },
+  {
+   "lb_index": 197,
+   "stratum": "place_on@46",
+   "task": "pick up the knife and place it on the bowl."
+  },
+  {
+   "lb_index": 198,
+   "stratum": "pick@21",
+   "task": "pick up the pin."
+  },
+  {
+   "lb_index": 199,
+   "stratum": "place_on@41",
+   "task": "pick up the gray metal ring and place it on the bowl."
+  },
+  {
+   "lb_index": 200,
+   "stratum": "pick@31",
+   "task": "pick up the remote."
+  },
+  {
+   "lb_index": 201,
+   "stratum": "place_on@46",
+   "task": "pick up the spoon and place it on the bowl."
+  },
+  {
+   "lb_index": 202,
+   "stratum": "pick@21",
+   "task": "pick up the bridge."
+  },
+  {
+   "lb_index": 203,
+   "stratum": "place_on@41",
+   "task": "pick up the watch and place it on the wooden box."
+  },
+  {
+   "lb_index": 204,
+   "stratum": "pick@31",
+   "task": "pick up the ladle."
+  },
+  {
+   "lb_index": 205,
+   "stratum": "place_on@46",
+   "task": "pick up the shaker and place it on the bowl."
+  },
+  {
+   "lb_index": 206,
+   "stratum": "pick@21",
+   "task": "pick up the box."
+  },
+  {
+   "lb_index": 207,
+   "stratum": "place_on@41",
+   "task": "pick up the camcorder and place it on the bowl."
+  },
+  {
+   "lb_index": 208,
+   "stratum": "pick@31",
+   "task": "pick up the tomato."
+  },
+  {
+   "lb_index": 209,
+   "stratum": "place_on@46",
+   "task": "pick up the shaker and place it on the bowl."
+  },
+  {
+   "lb_index": 210,
+   "stratum": "pick@21",
+   "task": "pick up the black ribbed cap."
+  },
+  {
+   "lb_index": 211,
+   "stratum": "place_on@41",
+   "task": "pick up the gray shackle and place it on the pink geometric box."
+  },
+  {
+   "lb_index": 212,
+   "stratum": "pick@31",
+   "task": "pick up the spatula."
+  },
+  {
+   "lb_index": 213,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 214,
+   "stratum": "pick@21",
+   "task": "pick up the screwdriver."
+  },
+  {
+   "lb_index": 215,
+   "stratum": "place_on@41",
+   "task": "pick up the onion and place it on the bowl."
+  },
+  {
+   "lb_index": 216,
+   "stratum": "pick@31",
+   "task": "pick up the fork."
+  },
+  {
+   "lb_index": 217,
+   "stratum": "place_on@46",
+   "task": "pick up the spatula and place it on the bowl."
+  },
+  {
+   "lb_index": 218,
+   "stratum": "pick@21",
+   "task": "pick up the egg."
+  },
+  {
+   "lb_index": 219,
+   "stratum": "place_on@41",
+   "task": "pick up the terminal and place it on the gray bowl."
+  },
+  {
+   "lb_index": 220,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 221,
+   "stratum": "place_on@46",
+   "task": "pick up the ladle and place it on the bowl."
+  },
+  {
+   "lb_index": 222,
+   "stratum": "pick@21",
+   "task": "pick up the album."
+  },
+  {
+   "lb_index": 223,
+   "stratum": "place_on@41",
+   "task": "pick up the bee and place it on the gray bowl."
+  },
+  {
+   "lb_index": 224,
+   "stratum": "pick@31",
+   "task": "pick up the apple."
+  },
+  {
+   "lb_index": 225,
+   "stratum": "place_on@46",
+   "task": "pick up the tissue and place it on the bowl."
+  },
+  {
+   "lb_index": 226,
+   "stratum": "pick@21",
+   "task": "pick up the grenade."
+  },
+  {
+   "lb_index": 227,
+   "stratum": "place_on@41",
+   "task": "pick up the futuristic black key and place it on the tin."
+  },
+  {
+   "lb_index": 228,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 229,
+   "stratum": "place_on@46",
+   "task": "pick up the tissue and place it on the bowl."
+  },
+  {
+   "lb_index": 230,
+   "stratum": "pick@21",
+   "task": "pick up the green floral invitation."
+  },
+  {
+   "lb_index": 231,
+   "stratum": "place_on@41",
+   "task": "pick up the screwdriver and place it on the dark pot."
+  },
+  {
+   "lb_index": 232,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 233,
+   "stratum": "place_on@46",
+   "task": "pick up the towel and place it on the bowl."
+  },
+  {
+   "lb_index": 234,
+   "stratum": "pick@21",
+   "task": "pick up the juicer."
+  },
+  {
+   "lb_index": 235,
+   "stratum": "place_on@41",
+   "task": "pick up the raw meat and place it on the pot."
+  },
+  {
+   "lb_index": 236,
+   "stratum": "pick@31",
+   "task": "pick up the remote."
+  },
+  {
+   "lb_index": 237,
+   "stratum": "place_on@46",
+   "task": "pick up the potato and place it on the bowl."
+  },
+  {
+   "lb_index": 238,
+   "stratum": "pick@21",
+   "task": "pick up the metallic sleek blade."
+  },
+  {
+   "lb_index": 239,
+   "stratum": "place_on@41",
+   "task": "pick up the grapefruit and place it on the bowl."
+  },
+  {
+   "lb_index": 240,
+   "stratum": "pick@31",
+   "task": "pick up the spoon."
+  },
+  {
+   "lb_index": 241,
+   "stratum": "place_on@46",
+   "task": "pick up the remote and place it on the bowl."
+  },
+  {
+   "lb_index": 242,
+   "stratum": "pick@21",
+   "task": "pick up the red skull key."
+  },
+  {
+   "lb_index": 243,
+   "stratum": "place_on@41",
+   "task": "pick up the goggles and place it on the bowl."
+  },
+  {
+   "lb_index": 244,
+   "stratum": "pick@31",
+   "task": "pick up the bowl."
+  },
+  {
+   "lb_index": 245,
+   "stratum": "place_on@46",
+   "task": "pick up the fork and place it on the bowl."
+  },
+  {
+   "lb_index": 246,
+   "stratum": "pick@21",
+   "task": "pick up the dish."
+  },
+  {
+   "lb_index": 247,
+   "stratum": "place_on@41",
+   "task": "pick up the wooden stamp and place it on the tray."
+  },
+  {
+   "lb_index": 248,
+   "stratum": "pick@31",
+   "task": "pick up the fork."
+  },
+  {
+   "lb_index": 249,
+   "stratum": "place_on@46",
+   "task": "pick up the potato and place it on the bowl."
+  },
+  {
+   "lb_index": 250,
+   "stratum": "pick@21",
+   "task": "pick up the croissant."
+  },
+  {
+   "lb_index": 251,
+   "stratum": "place_on@41",
+   "task": "pick up the cup and place it on the container."
+  },
+  {
+   "lb_index": 252,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 253,
+   "stratum": "place_on@46",
+   "task": "pick up the towel and place it on the bowl."
+  },
+  {
+   "lb_index": 254,
+   "stratum": "pick@21",
+   "task": "pick up the black webcam."
+  },
+  {
+   "lb_index": 255,
+   "stratum": "place_on@41",
+   "task": "pick up the projector and place it on the pot."
+  },
+  {
+   "lb_index": 256,
+   "stratum": "pick@31",
+   "task": "pick up the fork."
+  },
+  {
+   "lb_index": 257,
+   "stratum": "place_on@46",
+   "task": "pick up the spoon and place it on the bowl."
+  },
+  {
+   "lb_index": 258,
+   "stratum": "pick@21",
+   "task": "pick up the shiny gold script."
+  },
+  {
+   "lb_index": 259,
+   "stratum": "place_on@41",
+   "task": "pick up the yellow wooden pencil and place it on the round wooden bowl."
+  },
+  {
+   "lb_index": 260,
+   "stratum": "pick@31",
+   "task": "pick up the spatula."
+  },
+  {
+   "lb_index": 261,
+   "stratum": "place_on@46",
+   "task": "pick up the cup and place it on the bowl."
+  },
+  {
+   "lb_index": 262,
+   "stratum": "pick@21",
+   "task": "pick up the green battery."
+  },
+  {
+   "lb_index": 263,
+   "stratum": "place_on@41",
+   "task": "pick up the bark and place it on the bowl."
+  },
+  {
+   "lb_index": 264,
+   "stratum": "pick@31",
+   "task": "pick up the apple."
+  },
+  {
+   "lb_index": 265,
+   "stratum": "place_on@46",
+   "task": "pick up the candle and place it on the bowl."
+  },
+  {
+   "lb_index": 266,
+   "stratum": "pick@21",
+   "task": "pick up the puck."
+  },
+  {
+   "lb_index": 267,
+   "stratum": "place_on@41",
+   "task": "pick up the colorful mosaic and place it on the bowl."
+  },
+  {
+   "lb_index": 268,
+   "stratum": "pick@31",
+   "task": "pick up the cup."
+  },
+  {
+   "lb_index": 269,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 270,
+   "stratum": "pick@21",
+   "task": "pick up the spatula."
+  },
+  {
+   "lb_index": 271,
+   "stratum": "place_on@41",
+   "task": "pick up the ceramic bowl and place it on the mug."
+  },
+  {
+   "lb_index": 272,
+   "stratum": "pick@31",
+   "task": "pick up the kettle."
+  },
+  {
+   "lb_index": 273,
+   "stratum": "place_on@46",
+   "task": "pick up the fork and place it on the bowl."
+  },
+  {
+   "lb_index": 274,
+   "stratum": "pick@21",
+   "task": "pick up the brown potato."
+  },
+  {
+   "lb_index": 275,
+   "stratum": "place_on@41",
+   "task": "pick up the pepper shaker and place it on the box."
+  },
+  {
+   "lb_index": 276,
+   "stratum": "pick@31",
+   "task": "pick up the box."
+  },
+  {
+   "lb_index": 277,
+   "stratum": "place_on@46",
+   "task": "pick up the spatula and place it on the bowl."
+  },
+  {
+   "lb_index": 278,
+   "stratum": "pick@21",
+   "task": "pick up the teal ruler."
+  },
+  {
+   "lb_index": 279,
+   "stratum": "place_on@41",
+   "task": "pick up the smart speaker and place it on the rustic brown bowl."
+  },
+  {
+   "lb_index": 280,
+   "stratum": "pick@31",
+   "task": "pick up the spatula."
+  },
+  {
+   "lb_index": 281,
+   "stratum": "place_on@46",
+   "task": "pick up the potato and place it on the bowl."
+  },
+  {
+   "lb_index": 282,
+   "stratum": "pick@21",
+   "task": "pick up the small red potato."
+  },
+  {
+   "lb_index": 283,
+   "stratum": "place_on@41",
+   "task": "pick up the golden bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 284,
+   "stratum": "pick@31",
+   "task": "pick up the bowl."
+  },
+  {
+   "lb_index": 285,
+   "stratum": "place_on@46",
+   "task": "pick up the apple and place it on the bowl."
+  },
+  {
+   "lb_index": 286,
+   "stratum": "pick@21",
+   "task": "pick up the smooth light blue dolphin."
+  },
+  {
+   "lb_index": 287,
+   "stratum": "place_on@41",
+   "task": "pick up the tape and place it on the bowl."
+  },
+  {
+   "lb_index": 288,
+   "stratum": "pick@31",
+   "task": "pick up the box."
+  },
+  {
+   "lb_index": 289,
+   "stratum": "place_on@46",
+   "task": "pick up the ladle and place it on the bowl."
+  },
+  {
+   "lb_index": 290,
+   "stratum": "pick@21",
+   "task": "pick up the micrometer."
+  },
+  {
+   "lb_index": 291,
+   "stratum": "place_on@41",
+   "task": "pick up the kitchen spatula and place it on the rustic wooden bowl."
+  },
+  {
+   "lb_index": 292,
+   "stratum": "pick@31",
+   "task": "pick up the pot."
+  },
+  {
+   "lb_index": 293,
+   "stratum": "place_on@46",
+   "task": "pick up the mug and place it on the bowl."
+  },
+  {
+   "lb_index": 294,
+   "stratum": "pick@21",
+   "task": "pick up the wooden fan."
+  },
+  {
+   "lb_index": 295,
+   "stratum": "place_on@41",
+   "task": "pick up the digital wristband and place it on the round gray bowl."
+  },
+  {
+   "lb_index": 296,
+   "stratum": "pick@31",
+   "task": "pick up the pot."
+  },
+  {
+   "lb_index": 297,
+   "stratum": "place_on@46",
+   "task": "pick up the bottle and place it on the bowl."
+  },
+  {
+   "lb_index": 298,
+   "stratum": "pick@21",
+   "task": "pick up the white stopwatch."
+  },
+  {
+   "lb_index": 299,
+   "stratum": "place_on@41",
+   "task": "pick up the newspaper and place it on the white ceramic bowl."
+  },
+  {
+   "lb_index": 300,
+   "stratum": "pick@31",
+   "task": "pick up the tissue."
+  },
+  {
+   "lb_index": 301,
+   "stratum": "place_on@46",
+   "task": "pick up the cup and place it on the bowl."
+  },
+  {
+   "lb_index": 302,
+   "stratum": "pick@21",
+   "task": "pick up the apple."
+  },
+  {
+   "lb_index": 303,
+   "stratum": "place_on@41",
+   "task": "pick up the toy dog and place it on the dish."
+  },
+  {
+   "lb_index": 304,
+   "stratum": "pick@31",
+   "task": "pick up the bottle."
+  },
+  {
+   "lb_index": 305,
+   "stratum": "place_on@46",
+   "task": "pick up the spatula and place it on the dish."
+  },
+  {
+   "lb_index": 306,
+   "stratum": "pick@21",
+   "task": "pick up the knife."
+  },
+  {
+   "lb_index": 307,
+   "stratum": "place_on@41",
+   "task": "pick up the small red potato and place it on the tan decorative bowl."
+  },
+  {
+   "lb_index": 308,
+   "stratum": "pick@31",
+   "task": "pick up the shaker."
+  },
+  {
+   "lb_index": 309,
+   "stratum": "pick@21",
+   "task": "pick up the pot."
+  },
+  {
+   "lb_index": 310,
+   "stratum": "place_on@41",
+   "task": "pick up the blue die and place it on the bowl."
+  },
+  {
+   "lb_index": 311,
+   "stratum": "pick@31",
+   "task": "pick up the tomato."
+  },
+  {
+   "lb_index": 312,
+   "stratum": "pick@21",
+   "task": "pick up the marble rook."
+  },
+  {
+   "lb_index": 313,
+   "stratum": "place_on@41",
+   "task": "pick up the calculator and place it on the round gray bowl."
+  },
+  {
+   "lb_index": 314,
+   "stratum": "pick@31",
+   "task": "pick up the bowl."
+  },
+  {
+   "lb_index": 315,
+   "stratum": "pick@21",
+   "task": "pick up the gray container."
+  },
+  {
+   "lb_index": 316,
+   "stratum": "place_on@41",
+   "task": "pick up the glossy golden musical note and place it on the bowl."
+  },
+  {
+   "lb_index": 317,
+   "stratum": "pick@31",
+   "task": "pick up the pepper."
+  },
+  {
+   "lb_index": 318,
+   "stratum": "place_on@41",
+   "task": "pick up the shiny golden chain and place it on the red container."
+  },
+  {
+   "lb_index": 319,
+   "stratum": "pick@31",
+   "task": "pick up the ladle."
+  }
+ ]
+}

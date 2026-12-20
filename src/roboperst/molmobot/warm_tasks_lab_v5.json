@@ -1,0 +1,170 @@
+{
+ "source": "fork-2 tests/fixtures/lab_rule_prompts_4cf929.json: the molmo.lab_v5 prompts of our own run 4cf929fc7663b4b6 (27 Nov); FLUX caption preload only",
+ "episodes": [
+  {
+   "task": "Put the banana in the basket"
+  },
+  {
+   "task": "Put the cube in the drawer and close the drawer"
+  },
+  {
+   "task": "Remove the blocks from the bowl and put them on the table"
+  },
+  {
+   "task": "Remove the banana from the bowl"
+  },
+  {
+   "task": "Remove the pen from the cup and put the pen on the book"
+  },
+  {
+   "task": "Put the marker beside the mug"
+  },
+  {
+   "task": "Pick up the toy and put it on the plate"
+  },
+  {
+   "task": "Put the blue cup on the tray"
+  },
+  {
+   "task": "Move the bowl to the right"
+  },
+  {
+   "task": "Put the cup in the drawer"
+  },
+  {
+   "task": "Remove the lid from the pan"
+  },
+  {
+   "task": "Pick up the marker and put it on the right side of the table"
+  },
+  {
+   "task": "Put the pen in the bowl"
+  },
+  {
+   "task": "Take the marker out of the mug and put it on the table"
+  },
+  {
+   "task": "Flip the cup over"
+  },
+  {
+   "task": "Turn the marker to the right"
+  },
+  {
+   "task": "Pick up the bottle from the box and put it on the table"
+  },
+  {
+   "task": "Move the box to the left"
+  },
+  {
+   "task": "Put the fork inside the open drawer"
+  },
+  {
+   "task": "Place the cube on the table"
+  },
+  {
+   "task": "Take the pen out of the glass and put it on the table"
+  },
+  {
+   "task": "Put the spoon in the cup, then put the spoon on the table"
+  },
+  {
+   "task": "Close the top drawer"
+  },
+  {
+   "task": "Put the bottle on the tray"
+  },
+  {
+   "task": "Move the marker to the left"
+  },
+  {
+   "task": "Put the knife in the drawer"
+  },
+  {
+   "task": "Put the orange block on top of the green block"
+  },
+  {
+   "task": "Stack the cups"
+  },
+  {
+   "task": "Pick up the screwdriver from the cup and put it on the table"
+  },
+  {
+   "task": "Put the bottle on top of the book"
+  },
+  {
+   "task": "Move the mug to the left"
+  },
+  {
+   "task": "Put the screwdriver in the drawer and close it"
+  },
+  {
+   "task": "Pick a Rubik's cube from the storage box and put it on the table"
+  },
+  {
+   "task": "Take the banana and put it on the table"
+  },
+  {
+   "task": "Move the mug to the right"
+  },
+  {
+   "task": "Remove the sponge from the drawer"
+  },
+  {
+   "task": "Remove the cube from the basket"
+  },
+  {
+   "task": "Move the pan to the left"
+  },
+  {
+   "task": "Put the yellow block in the blue cup"
+  },
+  {
+   "task": "Place the cup on the notebook"
+  },
+  {
+   "task": "Move the spoon to the left"
+  },
+  {
+   "task": "Remove the red cup from the box"
+  },
+  {
+   "task": "Move the spoon to the right"
+  },
+  {
+   "task": "Put the marker in the bowl"
+  },
+  {
+   "task": "Put the knife in the cup"
+  },
+  {
+   "task": "Move the toy to the left"
+  },
+  {
+   "task": "Remove the mug from the box and put it on the table"
+  },
+  {
+   "task": "Put the cube in the bowl"
+  },
+  {
+   "task": "Unstack the boxes on the table"
+  },
+  {
+   "task": "Put the yellow block in the cup"
+  },
+  {
+   "task": "Flip over the plate"
+  },
+  {
+   "task": "Take the Rubik's cube out of the bowl and put it on the table"
+  },
+  {
+   "task": "Place the mug at the center of the table"
+  },
+  {
+   "task": "Put the blocks in the bowl"
+  },
+  {
+   "task": "Move the basket to the right"
+  }
+ ]
+}

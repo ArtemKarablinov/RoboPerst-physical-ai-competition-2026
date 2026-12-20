@@ -1,0 +1,22 @@
+--- a/positronic/vendors/flux3_action/backend.py
++++ b/positronic/vendors/flux3_action/backend.py
+@@ -8,6 +8,7 @@
+ """
+ 
+ import argparse
++import os
+ 
+ import torch
+ from flux_action.serving import robolab
+@@ -38,7 +39,10 @@
+         dtype='bfloat16',
+         offload_text_encoder=True,
+     )
+-    policy.set_text_encoder_offload(False)
++    # roboperst patch: FLUX3_KEEP_TE_OFFLOAD=1 keeps the encoder on the CPU after loading (with FLUX3_TE_CPU=1 in
++    # flux_action/policy.py it never visits the GPU), so a 22.5 GB L4 holds only the DiT and the VAE.
++    if os.environ.get('FLUX3_KEEP_TE_OFFLOAD') != '1':
++        policy.set_text_encoder_offload(False)
+     metadata = {
+         'checkpoint': args.checkpoint,
+         'revision': args.revision,

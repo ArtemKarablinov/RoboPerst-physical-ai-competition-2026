@@ -1,0 +1,635 @@
+{
+ "source": "our run 4cf929fc7663b4b6 (26 Nov), eval.instruction.parquet of every episode; labels by hand from the task families",
+ "rows": [
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the shaker.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "Pick up the blue patterned cat and place it next to the gold pump bottle",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "close the drawer.",
+   "expected": "close",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "close the brown wooden desk.",
+   "expected": "close",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "open the drawer.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "open the wooden table.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the metallic multi-tool.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the fork and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the candle and place it on the gray bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the spatula.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the cream candle.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the red apple.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the spoon and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the spoon and place it on the rustic clay bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the ladle.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the brown egg.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the egg and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the mug and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "Pick up the blue birthday card with fox and rabbit and place it in or on the green ashtray",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "Pick up the orange cylindrical medicine bottle with label and place it next to the octagonal translucent soap bottle",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the spoon.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the bottle and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the album.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the towel and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the futuristic black key and place it on the tin.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the fork.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the metallic sleek blade.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the potato and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the goggles and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "close the table.",
+   "expected": "close",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "close the dresser.",
+   "expected": "close",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "open the dresser.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the white mug and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "open the tall wooden shelf.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the spatula.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the smooth light blue dolphin.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the bottle and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the cup and place it on the container.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "Pick up the polished metal shuriken with four blades and place it in or on the blue bowl",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "Pick up the smooth brown chicken egg and place it next to the transparent soap bottle with bronze pump",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the micrometer.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the mug and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the spoon.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the colorful mosaic and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the wheel.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the tissue and place it on the bowl.",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "pick up the metal component and place it on the metal tin.",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.stage_2",
+   "prompt": "Pick up the red white striped teacup and place it in or on the purple ceramic bowl",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the banana in the basket",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the cube in the drawer and close the drawer",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the blocks from the bowl and put them on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the banana from the bowl",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the pen from the cup and put the pen on the book",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the marker beside the mug",
+   "expected": "flux3",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Pick up the toy and put it on the plate",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the blue cup on the tray",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the bowl to the right",
+   "expected": "flux3",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the cup in the drawer",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the lid from the pan",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Pick up the marker and put it on the right side of the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the pen in the bowl",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Take the marker out of the mug and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Flip the cup over",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Turn the marker to the right",
+   "expected": "flux3",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Pick up the bottle from the box and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the box to the left",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the fork inside the open drawer",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Place the cube on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Take the pen out of the glass and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the spoon in the cup, then put the spoon on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Close the top drawer",
+   "expected": "close",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the bottle on the tray",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the marker to the left",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the knife in the drawer",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the orange block on top of the green block",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Stack the cups",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Pick up the screwdriver from the cup and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the bottle on top of the book",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the mug to the left",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the screwdriver in the drawer and close it",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Pick a Rubik's cube from the storage box and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Take the banana and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the mug to the right",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the sponge from the drawer",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the cube from the basket",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the pan to the left",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the yellow block in the blue cup",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Place the cup on the notebook",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the spoon to the left",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the red cup from the box",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the spoon to the right",
+   "expected": "flux3",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the marker in the bowl",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the knife in the cup",
+   "expected": "molmobot",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the toy to the left",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Remove the mug from the box and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the cube in the bowl",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Unstack the boxes on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the yellow block in the cup",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Flip over the plate",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Take the Rubik's cube out of the bowl and put it on the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Place the mug at the center of the table",
+   "expected": "flux3",
+   "success_metric": false
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Put the blocks in the bowl",
+   "expected": "molmobot",
+   "success_metric": true
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "prompt": "Move the basket to the right",
+   "expected": "flux3",
+   "success_metric": false
+  }
+ ]
+}

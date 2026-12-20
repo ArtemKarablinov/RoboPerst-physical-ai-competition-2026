@@ -1,0 +1,32 @@
+RoboPerst, entry for the Nebius x Positronic Physical AI Competition 2026
+Copyright 2026 Team RoboPerst
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). That licence covers the code in this repository.
+
+This repository contains changes to, and text from, these works:
+
+- FLUX Action, Copyright 2026 Black Forest Labs, Apache-2.0
+  https://github.com/black-forest-labs/flux-action
+  patches/flux-action.patch and patches/ctx_cache.py modify it.
+- Positronic, Positronic Robotics, Apache-2.0
+  https://github.com/Positronic-Robotics/positronic
+  patches/positronic-flux-backend.patch modifies it, and src/roboperst builds on its interfaces.
+- MolmoBot, Allen Institute for AI, Apache-2.0
+  https://github.com/allenai/MolmoBot
+  src/roboperst/molmobot/model.py follows its evaluation policy.
+- RoboLab, Copyright 2026 NVIDIA Corporation & Affiliates, Apache-2.0
+  https://github.com/NVlabs/RoboLab
+  warm_tasks_robolab.json lists its public task instructions.
+- MolmoSpaces, Allen Institute for AI, see the licence in its repository
+  https://github.com/allenai/molmospaces
+  warm_tasks.json and evals/ list public task instructions of the competition's MolmoSpaces board.
+
+The build downloads these works. They are not in this repository, and their own licences apply:
+
+- FLUX 3 Action weights, Black Forest Labs: FLUX Kommunity License v1.0, non-commercial use.
+  https://huggingface.co/black-forest-labs/flux-3-action-droid
+  The built image carries the licence and the attribution notice in /opt/flux3_action.
+- MolmoBot-DROID weights, Allen Institute for AI: Apache-2.0.
+  https://huggingface.co/allenai/MolmoBot-DROID
+- The tokenizer of Qwen3-4B-Instruct-2507, Qwen team: Apache-2.0.
+  https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507

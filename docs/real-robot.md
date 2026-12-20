@@ -47,8 +47,9 @@ With 9 to 15 episodes per task, chance alone moves one row by two or three succe
 
 **Supported by the data:**
 
-- We were in the leading group. If all five teams were equally good, the best one would lead by five episodes or more
-  about a third of the time.
+- We were in the leading group. Our rate is 4.1 points above the other four teams taken together (95 % confidence interval
+  −3.1 to 11.4, p = 0.28). If all five teams were equally good, the best one would lead the second by as much as we did,
+  3.9 points, about one time in seven. To detect a gap of 4 points reliably, each team would need about 2,000 episodes.
 - The public simulation score did not predict the robot. Over the 14 finalists the rank correlation is −0.16 with the
   public Total, −0.21 with its RoboLab half, and −0.36 with the final simulation run.
 

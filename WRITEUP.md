@@ -311,8 +311,9 @@ normal variation between runs. Scores on new simulation tasks decided the order.
 | **RoboPerst** | **132 / 180 (73%)** | 0.492 | 4 |
 | t | 124 / 180 (69%) | 0.489 | 5 |
 
-Was I really the best on the robot? The data can’t say. If all five of us were equally good, the top one would still lead by
-five attempts or more about a third of the time. I can claim a place in the leading group, not the first place in it.
+Was I really the best on the robot? The data leans that way, but it can’t prove it. I was four points ahead of the other four
+teams taken together, and the 95% confidence interval runs from −3 to +11 points. If all five of us were equally good, the top
+one would still lead by this much about one time in seven. I can claim a place in the leading group, not the first place in it.
 
 Here is where my robot stood out, for better and worse:
 

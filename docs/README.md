@@ -1,6 +1,6 @@
 # Documentation
 
-Start with the [README](../README.md) to run the policy, and the [write-up](../WRITEUP.md) for the whole story in ten
+Start with the [README](../README.md) to run the policy, and the [write-up](../WRITEUP.md) for the whole story in fifteen
 minutes. These pages hold the detail.
 
 | Page | Read it to |

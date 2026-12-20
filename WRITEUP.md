@@ -1,197 +1,428 @@
-# The best robot result came from the model we did not touch
+# From recommender systems to a real robot
 
-Team RoboPerst · Nebius × Positronic Physical AI Competition 2026 · Final entry `7f09ee7c3b0367ab`
+*How two public models, a router and no fine-tuning got the highest success rate on the real robot*
 
-**In one minute**
+Team RoboPerst · [Nebius × Positronic Physical AI Competition 2026](https://competition.phail.ai/) · Final entry `7f09ee7c3b0367ab`
 
-- Our image holds two public models and a router. MolmoBot-DROID takes the pick, put and open tasks in the MolmoSpaces
-  simulator. FLUX 3 Action takes everything else, and everything on the real robot. We fine-tuned neither.
-- It came 22nd on the public simulation board, with a Total of 0.485. In the finale it had the highest real-robot
-  success rate of the 14 finalists: **132 of 180 episodes, 73 %**.
-- The next four teams had 69 %. That gap is within the noise, so the organisers counted the five teams as tied. The
-  final simulation score broke the tie, and we placed 4th.
-- We think one decision mattered most, and it was cheap: **the real robot gets the general model, unmodified, at normal
-  speed.** All our tuning was for one simulator, and it stayed out of the robot's way.
-- Most of what we tried after that did not help. Section 5 lists it with numbers.
+In the competition finals, my robot had to put an orange cup inside a blue one, then a yellow cup inside the orange one. It
+got that right 12 times out of 14.
+
+Picking up a marker from a book and putting it in a box? Once in 11 tries.
+
+A few weeks earlier, I’d been sitting at my Mac, trying to pick up a frying pan with a keyboard.
+
+[![The robot puts yellow inside orange and lifts both cups into blue.](media/roboperst/cups.gif)](media/roboperst/cups.mp4)
+
+*Watch the order. The robot put yellow inside orange first, then lifted both into blue. The attempt still counted as a success.*
+
+[Watch the cups](media/roboperst/cups.mp4) · 2× preview · MP4 at normal speed
+
+## In one minute
+
+- My submission holds two public models and a router. MolmoBot handles picking, placing and opening in the MolmoSpaces
+  simulator. FLUX.3 Action handles everything else, including the real robot. I fine-tuned neither.
+- It came 22nd on the public simulation leaderboard. In the finals it had the highest success rate of the 14 finalists on the
+  real robot: **132 of 180 attempts, 73%**.
+- The next four teams had 69%. That gap is within normal variation, so the organizers counted the five of us as tied. Scores
+  on new simulation tasks decided the order, and I finished **fourth out of 142 teams**.
+- I think one cheap decision mattered most: **the real robot gets the general model, unmodified, at normal speed.** All my
+  tuning was for one simulator, and it stayed out of the robot’s way.
 
 ![Simulation score and real-robot success of the 14 finalists](docs/sim_vs_robot.svg)
 
-## 1. The problem
+**Contents:** [Why I entered](#why-i-entered) · [The task](#the-task) ·
+[The wrong problem](#i-spent-my-first-week-solving-the-wrong-problem) · [The model I’d overlooked](#the-model-id-overlooked) ·
+[The clock](#the-clock-kept-running) · [Two simulators, one GPU](#two-simulators-one-gpu) · [How it works](#how-it-works) ·
+[The real robot](#the-real-robot) · [What did not help](#what-did-not-help) · [What you can reuse](#what-you-can-reuse) ·
+[What I took home](#what-i-took-home) · [Reproduce it](#reproduce-it)
 
-One Docker image must serve two simulators, MolmoSpaces and RoboLab, and then a real Franka arm. It gets three camera
-images, the arm state and an instruction, and returns arm motions. Four rules shaped our design:
+## Why I entered
 
-- **Thinking time counts.** The episode clock runs while the model computes.
+I’d been meaning to get into robotics for a while when I stumbled across this competition. Here was a chance to learn the
+basics by solving a real problem. I signed up on my own under the name RoboPerst.
+
+I’m an ML engineer, and I’ve spent years working on search and recommender systems. Part of what drew me to that work was
+being able to open the app, type a query or scroll through my feed and see what had changed for users. Physical AI took that
+one step further. I could watch a model move something on a table.
+
+I got hooked. I started exploring different robot simulators and learning how people train vision-language-action (VLA)
+models to turn camera images and instructions into movements. Before long, I was replaying the same few seconds of video,
+trying to figure out why the gripper kept missing a spoon.
+
+## The task
+
+My job was to get a Franka robot arm to follow a short instruction like “Open the drawer” or “Put the spoon in the bowl”
+before time ran out.
+
+**Input.** My program received the instruction, images from two external cameras and a wrist camera, the angles of the arm’s
+seven joints and how far the gripper was open. It had to locate the objects from the images.
+
+**Output.** The program sent a short sequence of commands to move the arm and open or close the gripper. It then used fresh
+images and joint readings to adjust the next move.
+
+The [competition](https://competition.phail.ai/rules) had two stages in simulation and a final on a real robot.
+
+**Stage 1.** We started in MolmoSpaces, a simulator from Allen AI where the robot worked in virtual homes. My score was the
+percentage of 320 tasks it completed in time.
+
+**Stage 2.** The organizers added NVIDIA’s RoboLab, a second simulator with its own scenes and tasks. Each submission ran in
+both simulators, and each counted for half the score.
+
+**The final.** The organizers used new tasks in both simulators to select the finalists. They then ran each finalist’s
+submission unchanged on a real Franka arm.
+
+Four rules shaped everything I built:
+
+- **Thinking time counts.** The clock keeps running while the model plans.
 - **One answer later than 15 seconds ends the whole submission.**
-- **24 GB of GPU memory**, shared by up to 12 episodes at once.
-- **The finale uses new tasks**, and the same image. There is no separate robot version.
+- **24 GB of GPU memory**, shared by up to 12 attempts at once.
+- **One Docker image for everything.** There is no separate version for the real robot.
 
-## 2. How it works
+## I spent my first week solving the wrong problem
+
+My first priority was building an offline test I could trust. That part felt familiar from working on classical ML. I
+ran experiments locally. The standard limit was one submission a day. For the first two weeks the organizers raised it to
+five, so I could check my results against the leaderboard often enough to improve the test itself.
+
+I started with the public baseline, MolmoAct2. It solved 30.6% of the tasks. I tried changing how long it spent planning and
+how often the arm paused for a new plan. My first submission scored 30%.
+
+That looked like a difference of just two tasks. Then I compared the runs episode by episode. My robot solved 26 tasks the
+baseline missed and failed 28 the baseline solved.
+
+After each submission, I’d watch replays of failed attempts, especially on tasks other teams had solved. Did the arm reach
+for the wrong object? Did the gripper close on air? Did time run out halfway through a move? I’d count how often each problem
+came up to estimate how many more tasks I might solve if I fixed it. That’s how I chose what to test next.
+
+Next I tried fine-tuning on 334 demonstrations from
+[MolmoBot-Data](https://huggingface.co/datasets/allenai/molmobot-data). They showed a robot picking things up and moving them
+around. The training loss went down. The gripper kept closing on thin air.
+
+I didn’t have much data. My robot had managed just 3 of the 30 opening tasks, and my training sample had no examples of
+opening a drawer.
+
+I installed MolmoSpaces on my Mac and took over with the keyboard. In six recordings, I tried to lift a frying pan three
+times, pick up a spatula, open a drawer and close it again. I tried adding those cases to my offline tests. The recordings
+never made it into training.
+
+[![My keyboard-controlled approach to the frying pan, from the side and the wrist.](media/roboperst/pan.jpg)](media/roboperst/pan.mp4)
+
+*My first recording in MolmoSpaces. I was steering the gripper with the keyboard, trying to line it up with the edge of the pan.*
+
+[Watch my first try](media/roboperst/pan.mp4) · MP4
+
+I also tried training on 36 of the model’s own successful attempts. On 94 local tasks, successes went from 13 to 19. On the
+leaderboard, that version scored **25.9%**.
+
+After five submissions, I still hadn’t beaten the baseline.
+
+### Could I trust my own tests?
+
+For one set of pickups, I’d given the arm 20 seconds locally. The competition gave it 30. A group of pick-and-place tasks
+worth about a sixth of the score was missing from my tests entirely.
+
+I adjusted the task mix, instructions and time limits. On a subset of 49 tasks, the baseline now solved 10 locally and 10 on
+the leaderboard. More importantly, the two runs agreed on the outcome of 45 of those 49 tasks.
+
+With that sorted out, I had a more basic question. Why was I using MolmoAct2 in the first place?
+
+## The model I’d overlooked
+
+MolmoAct2 had learned from real robots. I’d spent a week trying to adapt it to MolmoSpaces.
+
+The team behind MolmoSpaces had already released [MolmoBot](https://huggingface.co/allenai/MolmoBot-DROID), trained in that
+very simulator. I’d been using some of its training data to teach another model.
+
+My first run with MolmoBot scored **43.4%**.
+
+That gave me a question for the rest of the competition. **How far could I get with off-the-shelf models, without
+fine-tuning them?**
+
+[![Two wrist views of the same apple in MolmoSpaces, with MolmoAct2 on the left and MolmoBot on the right.](media/roboperst/apple.gif)](media/roboperst/apple.mp4)
+
+*Same apple, same starting position. My first submission missed it. A later one using MolmoBot picked it up in just under 12 seconds.*
+
+[Compare the two runs](media/roboperst/apple.mp4) · 2× preview · MP4 at normal speed
+
+### Why I kept both models
+
+MolmoBot was much better at picking things up. But it solved just 11 of the 30 closing tasks. MolmoAct2 had solved 22.
+
+I let the instruction decide which model took control. MolmoBot handled picking and moving objects. MolmoAct2 took over for
+opening and closing. On the next run, the robot solved 20 closing tasks. Opening was still a struggle.
+
+### Left camera or right?
+
+When I saw the gripper close on empty air, I wondered how well the robot could see the object. I started digging into the
+model’s input data. Did MolmoAct2 need both external cameras? I replaced the right feed with a copy of the left and kept the
+wrist view. The robot still solved 3 out of 10 tasks, the same as with all three views.
+
+![A brown potato seen by the left, right and wrist cameras at the same instant.](media/roboperst/cameras.jpg)
+
+*“Pick up the brown potato.” All three cameras at the same instant, five seconds into the task.*
+
+MolmoBot used just one external view. On the same 50 local tasks, it solved 28 with the left camera and 24 with the right.
+The competition sometimes swapped the two feeds, so **I trained a small classifier to tell them apart**.
+
+Across 21 leaderboard replays, the gap shrank to about 1.5 extra successes per 100 attempts for the left camera. That was
+within the usual variation. I kept the left view for consistency.
+
+## The clock kept running
+
+One group of failures stood out. On a run with MolmoBot, the arm managed just 12 of 57 pickups with a 20-second limit. The
+clock kept running while the model planned each move. If I could cut that wait, would the robot have time for another try
+after a missed grasp?
+
+I sped up the part of MolmoBot that planned the movements, from 907 to 511 milliseconds per call. On the next run, the robot
+solved 25 of those same 57 tasks. I also tried playing back the movements faster and settled on 1.75× speed for picking and
+moving objects.
+
+Sometimes the arm just froze. MolmoBot normally saw both the current camera images and an earlier set. When the arm stopped
+moving, I briefly showed it only the current images. In a local test, that got it moving again in five of six cases. It went
+on to finish three of them.
+
+![The gripper reaches for a bottle in a sink, then stays over it until the task times out.](media/roboperst/stall.jpg)
+
+*The bottle was supposed to end up on the white bowl. Nearly 30 seconds passed between the last two frames.*
+
+Here is the whole of stage 1 in one table:
+
+| Change | Score of 320 |
+|---|---|
+| MolmoAct2 | 96 |
+| MolmoBot, trained in this simulator | 139 |
+| Router: MolmoAct2 opens and closes | 144 |
+| MolmoBot plays 16 actions per plan, not 8 | 162 |
+| Faster planning | 176 |
+| Fewer sampling steps, and movements played 1.75× faster | 198 |
+| Get the arm moving again when it freezes | 205 |
+| Always use the left camera | 207 |
+
+The big steps came from the right model and less waiting. The last rows are luck as much as progress. I sent the 198 version
+eight times in all, and it scored anywhere **from 189 to 198**.
+
+My best first-stage score was **207 out of 320, or 64.7%**. I got that exact score twice. Between those runs, 28 tasks went
+from failure to success and 28 went the other way.
+
+## Two simulators, one GPU
+
+My biggest breakthrough in stage 1 had come from finding a model trained in MolmoSpaces. Now half my score depended on how
+well the arm worked in RoboLab. Would the same model know what to do at a different table, with different objects and camera
+angles?
+
+In the organizers’ RoboLab tests, FLUX.3 Action scored more than twice as high as MolmoAct2. I replaced MolmoAct2 with FLUX
+and kept MolmoBot for most of the familiar MolmoSpaces tasks. I also used FLUX for many of the new lab tasks and chose it for
+the real robot.
+
+The leaderboard agreed. On the two parts of RoboLab, my last image without FLUX scored 0.24 and 0.22. With FLUX it scored
+**0.63 and 0.40**.
+
+[![FLUX.3 Action carries a yellow block to a blue cup in RoboLab.](media/roboperst/block.jpg)](media/roboperst/block.mp4)
+
+*“Put the yellow block in the blue cup.” The wrist camera shows the moment the block clears the rim.*
+
+[Watch the block drop](media/roboperst/block.mp4) · MP4
+
+MolmoBot and FLUX had to share 24 GB of GPU memory and handle up to 12 sessions at once. I used the one-step FP8 version of
+FLUX that Black Forest Labs had already released. It stores most of the transformer’s weights in 8 bits instead of 16. That
+brought the transformer down from about 14 GB to 7 GB.
+
+I kept the FLUX text encoder on the CPU. The instruction stayed the same throughout a task, so I could process it once and
+reuse the result for every move. With both models running, GPU memory usage held steady at about 22 GiB.
+
+I also tried sending the three camera images as JPEGs. That cut the data per request from about 2 MB to 87 KB, but encoding
+and decoding took about 8 milliseconds per request, and response times barely changed. In one local test MolmoBot also solved
+30 of 50 tasks with JPEGs, against 37 without. I kept the original, uncompressed images.
+
+I didn’t fine-tune either model in the final submission.
+
+## How it works
 
 ```text
  3 camera images + arm state + instruction
                     │
                     ▼
-      Where does this request come from?            (decided once per episode)
+      Where does this request come from?            (decided once per attempt)
         │                        │
    MolmoSpaces             RoboLab, or
         │                  the real robot  ──────────────────┐
         ▼                                                    │
-  What does the task ask for?                                │
+  What does the instruction ask for?                         │
         │                        │                           │
   pick, put in or on, open    close, move, take out,         │
         │                     next to, stack, drawer, lid    │
         ▼                        ▼                           ▼
-  MolmoBot-DROID              FLUX 3 Action DROID, as published
-  played 1.75× faster,        normal speed, both shoulder cameras
+  MolmoBot                    FLUX.3 Action, as published
+  played 1.75× faster,        normal speed, both external cameras
   but "open" at 1×
 ```
 
-**Finding the environment** ([`suite.py`](src/roboperst/molmobot/suite.py)). In our November runs, each request carried a
-descriptor that named the simulator. A descriptor that names neither means the real robot. Without a descriptor, the
-image size decides: RoboLab and the robot both send 640 × 360 images, and MolmoSpaces sends 624 × 352. So either rule
-takes the real robot to FLUX.
+**Where does the request come from?** ([`suite.py`](src/roboperst/molmobot/suite.py)) In November, each request named its
+simulator. Any other name meant the real robot. As a second check I used the image size: RoboLab and the robot both send
+640 × 360 images, and MolmoSpaces sends 624 × 352. Either way, the real robot gets FLUX.
 
-The second rule turned out to matter. In early December the descriptor became empty, as
-[two](https://github.com/adithyab94/nullspace-phail) [teams](https://github.com/namgau/phail-open) report, and one of
-them saw its router break. Our image was already final, and it needed no change.
+That second check turned out to matter. In early December the name became empty, as
+[two](https://github.com/adithyab94/nullspace-phail) [teams](https://github.com/namgau/phail-open) report, and one of them saw
+its router break. My final submission was already in, and it needed no change.
 
-**Choosing by task** ([`lab_rule.py`](src/roboperst/molmobot/lab_rule.py)). MolmoBot was trained in MolmoSpaces and is
-far better there at picking and placing. It is weak at other requests. The rule is a short list of word patterns by
-task family: "take … out", "move … to the left", "next to", "then", "lid". Anything the list does not claim stays with
-MolmoBot.
+**What does the instruction ask for?** ([`lab_rule.py`](src/roboperst/molmobot/lab_rule.py)) A short list of word patterns
+sends whole families of tasks to FLUX: “take … out”, “move … to the left”, “next to”, “then”, “lid”. Everything else stays with
+MolmoBot. On the lab-like tasks in MolmoSpaces, this raised my score from 12 to 18 of 55.
 
-**Two models on one GPU.** FLUX's one-step fp8 version and MolmoBot in bf16 take about 22.3 GB together. This works
-because FLUX's text encoder stays on the CPU.
+**How do 12 attempts share one GPU without a late answer?** The danger was the queue, not the models. FLUX needs almost four
+seconds on the CPU to read an instruction it hasn’t seen. At first the server did this while it held the GPU. In a local test,
+four new instructions arrived together, and one answer took 14.9 seconds. On the leaderboard, a fifth could have ended the
+submission. So:
 
-**Keeping every answer under 15 seconds.** With two models in one container, the risk is the queue, not the model:
+- The server reads a new instruction as soon as an attempt starts, outside the GPU queue. It reads 184 known ones before it
+  opens.
+- MolmoBot goes first in the queue ([`gpulock.py`](src/roboperst/molmobot/gpulock.py)).
+- If FLUX still can’t answer in time, the server tells the arm to stay where it is. A pause costs a little time. A late answer
+  costs everything.
+- A broken image or a missing camera gets a fallback or a pause, never an error
+  ([`guard.py`](src/roboperst/molmobot/guard.py)).
 
-- **New instructions are encoded ahead.** FLUX needs about 3.75 s on the CPU to encode an instruction that it has not
-  seen. Four new ones at the same moment took us to 14.9 s. Now the encoding starts with the first request of an
-  episode, before that request waits for the GPU, and 184 known instructions are encoded at start-up.
-- **MolmoBot goes first in the queue** ([`gpulock.py`](src/roboperst/molmobot/gpulock.py)).
-- **If the encoding is late, the arm holds still.** The server returns a short "stay here" answer before the limit.
-  A pause costs a little time. A late answer would cost the submission.
-- **A bad input never stops the server** ([`guard.py`](src/roboperst/molmobot/guard.py)). A missing camera or a grey image gives
-  a fallback or a hold, not an error.
+In a four-hour local test with 29,202 requests, no answer took longer than 11.3 seconds.
+[How a request is served](docs/how-a-request-is-served.md) has the details.
 
-On the board's GPU a FLUX call took 0.32 s at the median, and the submitted run had no hold and no error in the logs we
-could read.
+## The real robot
 
-## 3. What happened on the real robot
+Of the 142 teams that entered, 14 made the final. RoboPerst was one of them.
 
-All five teams of the last rounds ran about 180 episodes over 27 tasks.
+I could finally [watch my code control a real Franka arm](https://app.positronic.ro/v/xmrGW0YxGsbmVIabDsIRRg/). The same
+robot that could nest three cups so reliably got a spoon into a bowl just 5 times out of 13.
 
-| Team | Robot | Final simulation Total | Place |
+[![The gripper reaches for a blue brush in one run and takes the marker from the book in another.](media/roboperst/marker.gif)](media/roboperst/marker.mp4)
+
+*The same instruction with two different setups. On the left, the gripper goes for the blue brush. On the right, it picks up the marker in my only successful run.*
+
+[Compare the marker attempts](media/roboperst/marker.mp4) · 2× preview · MP4 at normal speed
+
+RoboPerst succeeded in **132 of 180 attempts** on the [final leaderboard](https://competition.phail.ai/#leaderboard). At
+73.3%, that was the highest success rate on the real robot. The
+[organizers counted the top five as tied](https://positronic.ro/physical-ai-competition-winners) because the gaps were within
+normal variation between runs. Scores on new simulation tasks decided the order. I finished **fourth out of 142 teams**.
+
+| Team | Real robot | Final simulation score | Place |
 |---|---|---|---|
-| JL_W | 127 / 183 (69 %) | 0.551 | 1 |
-| LSD | 127 / 184 (69 %) | 0.527 | 2 |
-| Mario Gemoll | 125 / 180 (69 %) | 0.505 | 3 |
-| **RoboPerst** | **132 / 180 (73 %)** | 0.492 | 4 |
-| t | 124 / 180 (69 %) | 0.489 | 5 |
+| JL_W | 127 / 183 (69%) | 0.551 | 1 |
+| LSD | 127 / 184 (69%) | 0.527 | 2 |
+| Mario Gemoll | 125 / 180 (69%) | 0.505 | 3 |
+| **RoboPerst** | **132 / 180 (73%)** | 0.492 | 4 |
+| t | 124 / 180 (69%) | 0.489 | 5 |
 
-If all five were equally good, the best of them would lead by five episodes or more about a third of the time. So we
-claim a place in the leading group, not the first place in it.
+Was I really the best on the robot? The data can’t say. If all five of us were equally good, the top one would still lead by
+five attempts or more about a third of the time. I can claim a place in the leading group, not the first place in it.
 
-**The largest differences from the other four, and the hardest task** (all tasks are in
-[`results/robot_by_task.csv`](results/robot_by_task.csv)):
+Here is where my robot stood out, for better and worse:
 
-| Task | RoboPerst | Other four |
+| Task | RoboPerst | The other four |
 |---|---|---|
-| Take the pen out of the cup, put it on the box | 13 / 14 | 38 / 55 (69 %) |
-| Put one cup in another, then a third in that | 12 / 14 | 40 / 58 (69 %) |
-| Put the spoon in the bowl | **5 / 13** | 37 / 50 (74 %) |
-| Take the marker from the book, put it in the box | 1 / 11 | 5 / 47 (11 %) |
+| Take the pen out of the cup, put it on the box | 13 / 14 | 38 / 55 (69%) |
+| Put one cup in another, then a third in that | 12 / 14 | 40 / 58 (69%) |
+| Put the spoon in the bowl | **5 / 13** | 37 / 50 (74%) |
+| Take the marker from the book, put it in the box | 1 / 11 | 5 / 47 (11%) |
 
-**Simulation did not predict the robot.** Over the 14 finalists, the rank correlation between the public board Total and
-the robot success rate is −0.16. With 14 teams that is the same as no relation.
+So the spoon was my problem. The marker was everyone’s. [The real robot](docs/real-robot.md) has the full list of tasks.
 
-**Finalists who have published their models:**
+### Why did it do so well?
 
-| Team | Model on the robot | Robot |
+I hadn’t changed anything for two weeks when the finals began. Two things stand out.
+
+**Simulation didn’t predict the robot.** The team that led the public leaderboard with 87% got 59% on the robot. I was 22nd
+with 49% and got 73%. Over all 14 finalists the rank correlation is −0.16, which is the same as no relation.
+
+**An untouched model did better than tuned ones.** These are the finalists whose models I know, because they published them:
+
+| Team | Model on the robot | Real robot |
 |---|---|---|
-| RoboPerst | FLUX, as published | 132 / 180 (73 %) |
-| [Sim XR](https://github.com/filmxr/simxr-physical-ai-competition-2026) | FLUX fine-tuned in simulation, plus scripted controllers | 45 / 76 (59 %) |
-| [IComeForFood](https://github.com/namgau/phail-open) | π0.5 with a fine-tuned adapter | 31 / 53 (58 %) |
-| [Chans](https://github.com/goodboychan/phail-two-policies) | π0.5, a mix of two public checkpoints | 29 / 53 (55 %) |
+| RoboPerst | FLUX, as published | 132 / 180 (73%) |
+| [Sim XR](https://github.com/filmxr/simxr-physical-ai-competition-2026) | FLUX fine-tuned in simulation, plus scripted controllers | 45 / 76 (59%) |
+| [IComeForFood](https://github.com/namgau/phail-open) | π0.5 with a fine-tuned adapter | 31 / 53 (58%) |
+| [Chans](https://github.com/goodboychan/phail-two-policies) | π0.5, a mix of two public checkpoints | 29 / 53 (55%) |
 | [jlamperez](https://github.com/jlamperez/phail-2026) | The same FLUX version, fine-tuned on 23,000 demonstrations | 0 / 12 |
 
-jlamperez had seen the likely cause of the last row in their own robot runs: the gripper did not close fully. They think
-that some of the training data recorded the measured gripper position, not the command.
+jlamperez had seen the likely cause of that last row in their own robot runs: the gripper didn’t close fully. They think some
+of the training data recorded the measured gripper position, not the command.
 
-**How far this evidence goes.** The pattern fits "leave the general model alone", but it is not proof. There are five
-teams, they differ in more than the model, and the teams that left early ran fewer episodes. We have not found
-what the top three ran. Also, we have not seen our own finale logs. That FLUX served every robot episode follows from our
-code, not from a log.
+That sounded familiar. My first fine-tuning broke the gripper too, only the other way around. MolmoAct2 sometimes closes the
+gripper partway. My 334 demonstrations only ever opened it or closed it all the way. After training, the robot closed the
+gripper in every one of 10 test tasks, about five seconds in, and in nine of them it ended up fully closed on nothing. It
+solved none, against 3 before. The gripper data can’t be the whole story, though. I also trained a version that left the
+gripper out, and it solved none either.
 
-## 4. What helped in simulation
+This is a pattern, not proof. It’s five teams, they differ in more than the model, and the teams that left early ran fewer
+attempts. I haven’t found out what the top three ran. I also haven’t seen my own logs from the finals. That FLUX answered
+every request there follows from my code and from a test with robot-like requests, not from a log.
 
-Stage 1 was MolmoSpaces only, with 320 episodes per submission:
+## What did not help
 
-| Change | Score of 320 |
-|---|---|
-| MolmoAct2-DROID as published | 96 |
-| MolmoBot-DROID, trained in this simulator | 139 |
-| Router: open and close go to the other model | 144 |
-| Play 16 actions per call, not 8; "next to" goes to the other model | 162 |
-| Compile the action head (907 → 511 ms per call) | 176 |
-| Fewer sampling steps, and play MolmoBot's motion 1.75× faster | 198, and 193 on average over eight runs |
-| Nudge the arm when it stalls | 205 |
-| Find the left shoulder camera, because the board swaps the two at random | 207 |
+I kept asking how far I could get without fine-tuning. I also broke my own rule twice: once for picking and placing, once for
+opening and closing. Both times a model as published did better.
 
-The large steps are the right model and less waiting. The last rows are inside the noise: **eight runs of one image scored
-from 189 to 198.** [All submissions](docs/submissions.md) are listed with their scores.
-
-In stage 2, RoboLab and lab-like scenes joined. On RoboLab, our image without FLUX scored 0.24 on the standard tasks and 0.22
-on the lab tasks. With FLUX it scored 0.63 and 0.40. Sending the lab task families of MolmoSpaces to FLUX as well raised that
-part from 12 to 18 of 55.
-
-## 5. What did not help
-
-The main ones. [All experiments](docs/experiments.md) are on a page of their own.
-
-| Idea | Result | What we take from it |
+| Idea | Result | What I take from it |
 |---|---|---|
-| Fine-tune MolmoBot's action head (LoRA) | 180 of 320, against 203 and 189 without it | Our local test had already said no: 24 of 50 against 28 |
-| Fine-tune MolmoBot for opening | 5 of 60 at best, against 6 of 60 without it | It copied the slow pace of the planner's demonstrations: first grasp after 12 s, not 4 s |
-| Fine-tune MolmoBot for closing | 23 of 60, against 42 of 60 for FLUX as published | Try the other public model before you train one |
+| Fine-tune MolmoBot’s action head | 180 of 320, against 203 and 189 without it | My local test had already said no: 24 of 50, against 28 |
+| Fine-tune MolmoBot for opening | 5 of 60 at best, against 6 without it | It copied the slow pace of the demonstrations: first grasp after 12 seconds, not 4 |
+| Fine-tune MolmoBot for closing | 23 of 60, against 42 for FLUX as published | Try the other public model before you train one |
 | Use FLUX for every MolmoSpaces task | 69 of 320, against 203 with the router | No single model was good at both |
-| Send JPEG images, not raw ones | 30 of 50, against 37 (2 episodes won, 9 lost) | Suggestive only, so we kept raw images. The organisers advised JPEG for the robot. Our successful episodes there took as long as other teams' (20 s at the median) |
-| FLUX with 4 sampling steps, next to MolmoBot | Under full load, 853 holds in 59 episodes | The better version of a model is no use if it blocks the queue |
+| Plan the next move while the arm still runs the last one | 21 of 50, against 25 | The arm swung back and forth between two plans |
+| A slower, four-step FLUX next to MolmoBot | Under full load, 853 pauses in 59 attempts | A better model is no use if it blocks the queue |
 
-## 6. What you can reuse
+[Experiments](docs/experiments.md) lists everything I tried, and [submissions](docs/submissions.md) has all 33 scores.
 
-1. **Decide on purpose what the real robot gets, and test it.** Our stage-1 images would have given it MolmoBot at 1.75×
-   speed. Our first two-simulator version gave it FLUX, but only because its images happen to have RoboLab's size. The
-   organisers' early robot checks favoured FLUX, so on 10 November we made it a rule of its own, with tests. The
-   scoreboard could not have shown us a mistake here.
-2. **Never rely on one field.** We had a second way to tell the environments apart before we needed it.
-3. **Keep tuning local.** Our speed-up, camera finder and stall fix apply only to MolmoBot in MolmoSpaces.
-4. **Measure the noise before you believe a gain.** Between two runs on the same settings, 24 % of our stage-2 tasks
-   changed result. One run has a standard deviation of about ±0.024 in Total. Most of our ideas were worth less.
-5. **Check what your demonstrations teach besides the task.** Ours taught slowness.
-6. **In a shared container, look for work done inside the lock.** Moving the text encoding out of it removed our worst
-   delays. [`gpulock.py`](src/roboperst/molmobot/gpulock.py) and
-   [`flux_client.py`](src/roboperst/molmobot/flux_client.py) have few ties to the rest.
+## What you can reuse
 
-We also stopped early. Our final entry is from 28 November, two weeks before the close. We had no change that we could
-show to be better than noise, so we sent nothing more.
+1. **Decide which model drives the real robot, and test that choice.** The leaderboard only runs simulators, so it can’t tell
+   you if the robot would get the wrong model. Mine almost did. In stage 1, my server would have used MolmoBot, sped up 1.75×,
+   for nearly everything. Later the robot would have reached FLUX, but only by luck: its images are the same size as
+   RoboLab’s. I replaced the luck with an explicit rule and a test.
+2. **Never rely on one field.** I had a second way to tell the environments apart before I needed it.
+3. **Keep tuning local.** My speed-up, camera classifier and fix for the frozen arm apply only to MolmoBot in MolmoSpaces.
+4. **Measure the noise before you believe a gain.** Between two runs with the same settings, 24% of my stage 2 tasks changed
+   their result. Most of my ideas were worth less than that noise.
+5. **Make your local test agree with the leaderboard first.** Until it did, it sent me in the wrong direction.
+6. **Check what your demonstrations teach besides the task.** Mine taught slowness. Look at the gripper first: compare how the
+   data records it with how the model commands it. It went wrong for two of us, in opposite ways.
+7. **In a shared server, look for slow work done while holding the GPU.** Moving it out removed my worst delays.
 
-## 7. Reproduce it
+## What I took home
 
-The [README](README.md) has the steps: accept the FLUX licence, then run `HF_TOKEN=... ./run.sh`. Every source is
-pinned, and the build checks our code and all weights against the submitted image. We rebuilt it on 20 December, started
-it on an NVIDIA L4, and compared both models with outputs that we had recorded in November. The README has the results,
-and says what we have not tested.
+Other commitments needed my attention during stage 2, so I had very little time to work on my leaderboard score. My last
+submission went in on November 28, two weeks before the close. Looking at what I had left to try, nothing was clearly better
+than noise.
 
-## Data and training
+Looking back, I spent a surprising amount of time just figuring out how the simulators worked and what I could change without
+fine-tuning a model. Even deciding how many moves the arm should make before looking again took a few experiments.
 
-No policy was trained for this image. The only part that we trained is the small network that finds the left shoulder camera
-([`camside.py`](src/roboperst/camside.py), about 90,000 parameters). It learned from frames of our own local simulator
-runs, and it is used only for MolmoBot.
+Robotics is moving incredibly fast. I was amazed at what an off-the-shelf model could already do. It could nest three cups on
+a real table, yet that marker gave it trouble almost every time. I’m still wondering if I could have spotted the problem in
+simulation.
 
-The finale numbers are from [competition.phail.ai](https://competition.phail.ai), read on 18 December 2026. The
-organisers' blog counts a few episodes differently (130 of 177 for us); the order on the robot is close to the same,
-and we lead in both. Other teams' models are from their own write-ups.
+I learned a lot, and there’s even more I want to explore. Most of all, I had fun. I came away inspired to keep working on
+robots.
+
+Thank you to everyone at Nebius and Positronic Robotics who made this competition possible. A few weeks after trying to pick
+up a virtual frying pan with my keyboard, I got to watch my code move a real robot arm.
+
+That was what I’d signed up for. Fourth place was a pretty nice bonus.
+
+## Reproduce it
+
+The [README](README.md) has the steps: accept the FLUX license, then run `HF_TOKEN=... ./run.sh`. Every source is pinned, and
+the build checks my code and all model weights against the submitted image. I rebuilt it on December 20, started it on an
+NVIDIA L4 and compared both models with outputs recorded in November.
+[Reproducing the image](docs/reproducing.md) has the results and says what is not tested yet.
+
+## Data, training and sources
+
+- **Training.** Both models run as published. The only part I trained is the small classifier that finds the left camera
+  ([`camside.py`](src/roboperst/camside.py), about 90,000 parameters). It learned from frames of my own local simulator runs, and
+  only MolmoBot uses it.
+- **Results.** The numbers from the finals are from [competition.phail.ai](https://competition.phail.ai), read on December 18,
+  2026. The organizers’ blog counts a few attempts differently (130 of 177 for me). I lead on the robot in both.
+- **Other teams.** Their models are from their own write-ups.
+- **Videos.** The robot and leaderboard clips are from the public replays of my own submissions, recorded by Positronic
+  Robotics.
 
 The robot evaluations in this work ran on the Positronic Robotics platform (https://positronic.ro).

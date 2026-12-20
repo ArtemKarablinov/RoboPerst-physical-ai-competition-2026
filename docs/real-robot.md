@@ -55,7 +55,7 @@ With 9 to 15 episodes per task, chance alone moves one row by two or three succe
 **Likely, but not proven:**
 
 - An unmodified general model was a good choice. The finalists that have published a fine-tuned or a different model did
-  worse (see the [write-up](../WRITEUP.md#3-what-happened-on-the-real-robot)), but they are only four teams, and they
+  worse (see the [write-up](../WRITEUP.md#why-did-it-do-so-well)), but they are only four teams, and they
   differ in more than the model.
 
 **Not known:**

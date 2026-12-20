@@ -51,5 +51,5 @@ Every idea we tested, with its numbers. Read them with the noise in mind:
 
 - **The larger FLUX versions on tasks.** On the same images their motions differ from those of the one-step version by about
   0.11 rad, where a whole chunk moves 0.2 rad. We do not know which is better. The uncompressed versions need about 32 GB.
-- **Fine-tuning FLUX.** Other finalists did. See the [write-up](../WRITEUP.md#3-what-happened-on-the-real-robot).
+- **Fine-tuning FLUX.** Other finalists did. See the [write-up](../WRITEUP.md#why-did-it-do-so-well).
 - **Our local tests on the real robot.** Every number on this page is from simulation.

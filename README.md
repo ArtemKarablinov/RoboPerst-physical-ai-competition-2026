@@ -128,6 +128,7 @@ whole. If something fails for you, please open an issue.
 | `docs/` | [How a request is served, the real robot, experiments, submissions, reproducing](docs/README.md) |
 | `checksums/` | What the build and `verify.sh` compare with |
 | `tools/` | A quick check of a running server, a build without Docker, and the conversion of the MolmoBot weights |
+| `media/` | Clips and pictures for the write-up |
 | `tests/` | 496 unit tests, no GPU needed |
 | `results/` | The numbers: the finale, our episodes by task, all our submissions |
 
